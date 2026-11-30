@@ -77,7 +77,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <main className="mx-auto -mt-16 max-w-6xl px-4 pb-16 sm:px-6">
+      <main className="relative z-10 mx-auto -mt-16 max-w-6xl px-4 pb-16 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((s, i) => {
             const st = SKILL_STYLE[s.key]

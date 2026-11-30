@@ -80,6 +80,7 @@ export default function App() {
                 }
               />
             </Route>
+            {import.meta.env.DEV && <Route path="/dev/learn/:courseId/:lessonId" element={<LessonPage />} />}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
