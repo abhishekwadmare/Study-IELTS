@@ -5,6 +5,7 @@ import { findLesson } from '../content/courses'
 import { SKILL_STYLE } from '../content/skills'
 import { useProgress, useStudyTimer } from '../lib/progress'
 import { LessonBlocks } from '../components/LessonBlocks'
+import { PassageCard } from '../components/PassageCard'
 import { Button, cx } from '../components/ui'
 import { fireConfetti } from '../components/Celebrations'
 import { StatPills } from '../layouts/AppLayout'
@@ -15,6 +16,7 @@ export default function LessonPage() {
   const nav = useNavigate()
   const { completed, startLesson, completeLesson } = useProgress()
   const [menu, setMenu] = useState(false)
+  const [reader, setReader] = useState(false)
   const [saving, setSaving] = useState(false)
   const { scrollYProgress } = useScroll()
   const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 30 })
@@ -24,6 +26,7 @@ export default function LessonPage() {
     if (ref) void startLesson(ref.lesson.id)
     window.scrollTo({ top: 0 })
     setMenu(false)
+    setReader(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessonId])
 
@@ -33,6 +36,7 @@ export default function LessonPage() {
   const prev = flat[index - 1]
   const next = flat[index + 1]
   const isDone = completed.has(lesson.id)
+  const passages = lesson.blocks.flatMap((b) => (b.type === 'passage' ? [b.passage] : []))
   const unitDone = unit.lessons.filter((l) => completed.has(l.id) || l.id === lesson.id).length === unit.lessons.length
 
   const finish = async () => {
@@ -95,6 +99,45 @@ export default function LessonPage() {
           Lessons
         </button>
       </header>
+
+      {/* Passage side panel: read and answer at the same time */}
+      {passages.length > 0 && (
+        <>
+          <motion.button
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setReader((r) => !r)}
+            className="fixed bottom-5 right-5 z-40 flex cursor-pointer items-center gap-2 rounded-full bg-reading px-5 py-3 text-sm font-bold text-white shadow-xl shadow-reading/30"
+          >
+            📄 {reader ? 'Hide passage' : 'Passage'}
+          </motion.button>
+          <AnimatePresence>
+            {reader && (
+              <motion.aside
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                className="fixed inset-y-0 right-0 z-30 w-full max-w-xl overflow-y-auto border-l border-navy-900/10 bg-[#f7f9fc] p-4 pb-24 shadow-2xl sm:w-[min(36rem,50vw)]"
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <p className="text-sm font-bold">Passage</p>
+                  <button onClick={() => setReader(false)} className="cursor-pointer text-xl text-navy-700" aria-label="Close passage">
+                    ✕
+                  </button>
+                </div>
+                <div className="space-y-4">
+                  {passages.map((p) => (
+                    <PassageCard key={p.id} passage={p} compact />
+                  ))}
+                </div>
+              </motion.aside>
+            )}
+          </AnimatePresence>
+        </>
+      )}
 
       <AnimatePresence>
         {menu && (

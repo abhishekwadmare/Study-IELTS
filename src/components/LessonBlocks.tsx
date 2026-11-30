@@ -4,6 +4,7 @@ import type { Block } from '../content/types'
 import { AudioPlayer, VideoPlayer } from './AudioPlayer'
 import { Quiz } from './Quiz'
 import { FIGURES } from '../content/figures'
+import { PassageCard } from './PassageCard'
 import { Button, Inline, Md, cx } from './ui'
 
 const TIP = {
@@ -123,6 +124,8 @@ function BlockView({ block: b, accent }: { block: Block; accent: string }) {
       return <Transcript track={b.track} md={b.md} />
     case 'reflect':
       return <Reflect prompt={b.prompt} model={b.model} accent={accent} />
+    case 'passage':
+      return <PassageCard passage={b.passage} />
     case 'figure': {
       const Fig = FIGURES[b.name]
       return (
