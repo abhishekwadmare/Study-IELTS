@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { Block } from '../content/types'
 import { AudioPlayer, VideoPlayer } from './AudioPlayer'
 import { Quiz } from './Quiz'
+import { FIGURES } from '../content/figures'
 import { Button, Inline, Md, cx } from './ui'
 
 const TIP = {
@@ -122,6 +123,15 @@ function BlockView({ block: b, accent }: { block: Block; accent: string }) {
       return <Transcript track={b.track} md={b.md} />
     case 'reflect':
       return <Reflect prompt={b.prompt} model={b.model} accent={accent} />
+    case 'figure': {
+      const Fig = FIGURES[b.name]
+      return (
+        <figure className="my-5">
+          {Fig ? <Fig /> : <p className="text-sm text-rose-600">Missing figure: {b.name}</p>}
+          {b.caption && <figcaption className="mt-2 text-center text-sm text-navy-700/60">{b.caption}</figcaption>}
+        </figure>
+      )
+    }
   }
 }
 

@@ -15,6 +15,8 @@ export type Block =
   | { type: 'quiz'; quiz: Quiz }
   | { type: 'transcript'; track: number; md: string }
   | { type: 'reflect'; prompt: string; model?: string }
+  /** A hand-drawn diagram from src/content/figures (maps, plans, machines). */
+  | { type: 'figure'; name: string; caption?: string }
 
 export type Question =
   /** Pick one option (also used for True/False/Not Given etc.). `answer` is the option index. */
