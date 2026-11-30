@@ -187,6 +187,9 @@ function QuestionRow({
   accent: string
 }) {
   const state = checked ? (correct ? 'right' : 'wrong') : 'idle'
+  // Show the book's own label (1, a, A…) in the badge and drop it from the start of the prompt.
+  const { label, prompt } = splitLabel(q, n)
+  const shown = { ...q, prompt } as Question
   return (
     <motion.li
       className={cx('px-5 py-4 transition-colors', state === 'right' && 'bg-emerald-50/70', state === 'wrong' && 'bg-rose-50/70')}
@@ -202,14 +205,14 @@ function QuestionRow({
             state === 'wrong' && 'bg-rose-500 text-white',
           )}
         >
-          {state === 'right' ? '✓' : state === 'wrong' ? '✕' : n}
+          {state === 'right' ? '✓' : state === 'wrong' ? '✕' : label}
         </span>
         <div className="min-w-0 flex-1">
           {q.kind === 'gap' ? (
-            <GapPrompt q={q} value={(value as string) ?? ''} onChange={onChange} disabled={checked} state={state} />
+            <GapPrompt q={shown as Extract<Question, { kind: 'gap' }>} value={(value as string) ?? ''} onChange={onChange} disabled={checked} state={state} />
           ) : (
             <p className="font-medium">
-              <Inline text={q.prompt} />
+              <Inline text={prompt} />
             </p>
           )}
 
@@ -303,6 +306,20 @@ function QuestionRow({
       </div>
     </motion.li>
   )
+}
+
+function splitLabel(q: Question, n: number) {
+  const id = q.id
+  if (id.length > 3) return { label: String(n), prompt: q.prompt }
+  const esc = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp(`^(\\*\\*)?${esc}(\\*\\*)?[).:]?\\s+`)
+  const m = q.prompt.match(re)
+  if (m) return { label: id, prompt: q.prompt.slice(m[0].length) }
+  // Prompt is only the label, e.g. "a)" or "1 {{blank}}".
+  const bare = new RegExp(`^${esc}[).]?$`)
+  if (bare.test(q.prompt.trim())) return { label: id, prompt: '' }
+  // Only real book labels (1, 12, 3a, a, A) are shown; internal ids like "s1" fall back to the position.
+  return { label: /^(\d{1,2}[a-z]?|[a-zA-Z])$/.test(id) ? id : String(n), prompt: q.prompt }
 }
 
 function GapPrompt({

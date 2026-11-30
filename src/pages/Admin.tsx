@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { supabase } from '../lib/supabase'
 import type { Profile } from '../lib/auth'
@@ -21,6 +21,7 @@ export default function Admin() {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [requests, setRequests] = useState<ResetRequest[]>([])
+  const firstLoad = useRef(true)
 
   const load = useCallback(async () => {
     const [p, xp, lp, qa, sd] = await Promise.all([
@@ -67,6 +68,10 @@ export default function Admin() {
     setStats(m)
     const rq = await supabase.from('password_reset_requests').select('id,user_id,email,created_at').eq('status', 'pending').order('created_at')
     setRequests((rq.data as ResetRequest[]) ?? [])
+    // Open on Learners when nobody is waiting for approval.
+    if (!firstLoad.current) return
+    firstLoad.current = false
+    if (!(p.data as Profile[]).some((x) => x.status === 'pending')) setTab('approved')
   }, [])
 
   useEffect(() => {

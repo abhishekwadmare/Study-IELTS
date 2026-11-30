@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-outline.mjs && tsc -b && vite build",
+    "build": "node scripts/build-outline.mjs && tsc -b && vite build && node scripts/spa-pages.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "media": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/compress-media.ps1",
