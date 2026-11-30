@@ -6,16 +6,31 @@ import { Quiz } from './Quiz'
 import { FIGURES } from '../content/figures'
 import { PassageCard } from './PassageCard'
 import { Button, Inline, Md, cx } from './ui'
+import { useProgress } from '../lib/progress'
+import { useNote } from '../lib/notes'
 
 const TIP = {
-  test: { label: 'Test Tip', icon: '🎯', cls: 'bg-cam-50 ring-cam-100', badge: 'bg-cam-500' },
-  study: { label: 'Study Tip', icon: '📚', cls: 'bg-amber-50 ring-amber-100', badge: 'bg-gold' },
-  note: { label: 'Note', icon: '📝', cls: 'bg-navy-900/[0.03] ring-navy-900/10', badge: 'bg-navy-700' },
+  test: { label: 'Test Tip', icon: '🎯', cls: 'bg-cam-50 ring-cam-100', badge: 'bg-cam-600 text-white' },
+  study: { label: 'Study Tip', icon: '📚', cls: 'bg-amber-50 ring-amber-100', badge: 'bg-gold text-navy-950' },
+  note: { label: 'Note', icon: '📝', cls: 'bg-line/[0.03] ring-line/10', badge: 'bg-navy-700 text-white' },
 }
 
-export function LessonBlocks({ blocks, accent }: { blocks: Block[]; accent: string }) {
+/** For each transcript, the exercise that must be checked before it unlocks (same track, closest before it). */
+function transcriptGuards(blocks: Block[]) {
+  const guards = new Map<number, string>()
+  blocks.forEach((b, i) => {
+    if (b.type !== 'transcript') return
+    const before = blocks.slice(0, i).flatMap((x) => (x.type === 'quiz' ? [x.quiz] : []))
+    const guard = [...before].reverse().find((q) => q.track === b.track) ?? before[before.length - 1]
+    if (guard) guards.set(i, guard.id)
+  })
+  return guards
+}
+
+export function LessonBlocks({ blocks, accent, lessonId }: { blocks: Block[]; accent: string; lessonId: string }) {
+  const guards = transcriptGuards(blocks)
   return (
-    <div className="text-[15.5px] leading-relaxed text-navy-800">
+    <div className="text-[15.5px] leading-relaxed text-ink">
       {blocks.map((b, i) => (
         <motion.div
           key={i}
@@ -24,26 +39,26 @@ export function LessonBlocks({ blocks, accent }: { blocks: Block[]; accent: stri
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.4 }}
         >
-          <BlockView block={b} accent={accent} />
+          <BlockView block={b} accent={accent} noteId={`${lessonId}#${i}`} guard={guards.get(i)} />
         </motion.div>
       ))}
     </div>
   )
 }
 
-function BlockView({ block: b, accent }: { block: Block; accent: string }) {
+function BlockView({ block: b, accent, noteId, guard }: { block: Block; accent: string; noteId: string; guard?: string }) {
   switch (b.type) {
     case 'text':
       return <Md text={b.md} className="my-4" />
     case 'heading':
-      return <h3 className="mb-2 mt-8 text-lg font-bold text-navy-900">{b.text}</h3>
+      return <h3 className="mb-2 mt-8 text-lg font-bold text-ink">{b.text}</h3>
     case 'tip': {
       const t = TIP[b.kind]
       return (
         <aside className={cx('my-5 flex gap-3 rounded-2xl p-4 ring-1', t.cls)}>
           <span className="text-2xl leading-none">{t.icon}</span>
           <div>
-            <span className={cx('inline-block rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white', t.badge)}>{t.label}</span>
+            <span className={cx('inline-block rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide', t.badge)}>{t.label}</span>
             <Md text={b.md} className="mt-1.5 text-[15px]" />
           </div>
         </aside>
@@ -88,8 +103,8 @@ function BlockView({ block: b, accent }: { block: Block; accent: string }) {
       )
     case 'table':
       return (
-        <figure className="my-5 overflow-x-auto rounded-2xl ring-1 ring-navy-900/10">
-          {b.caption && <figcaption className="bg-navy-900/[0.03] px-4 py-2.5 text-sm font-semibold">{b.caption}</figcaption>}
+        <figure className="my-5 overflow-x-auto rounded-2xl ring-1 ring-line/10">
+          {b.caption && <figcaption className="bg-line/[0.03] px-4 py-2.5 text-sm font-semibold">{b.caption}</figcaption>}
           <table className="w-full min-w-[420px] text-left text-sm">
             <thead>
               <tr className="text-white" style={{ background: accent }}>
@@ -100,7 +115,7 @@ function BlockView({ block: b, accent }: { block: Block; accent: string }) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-navy-900/5 bg-white">
+            <tbody className="divide-y divide-line/5 bg-surface">
               {b.rows.map((r, i) => (
                 <tr key={i} className="align-top">
                   {r.map((c, j) => (
@@ -121,9 +136,9 @@ function BlockView({ block: b, accent }: { block: Block; accent: string }) {
     case 'quiz':
       return <Quiz quiz={b.quiz} accent={accent} />
     case 'transcript':
-      return <Transcript track={b.track} md={b.md} />
+      return <Transcript track={b.track} md={b.md} guard={guard} />
     case 'reflect':
-      return <Reflect prompt={b.prompt} model={b.model} accent={accent} />
+      return <Reflect prompt={b.prompt} model={b.model} accent={accent} noteId={noteId} />
     case 'passage':
       return <PassageCard passage={b.passage} />
     case 'figure': {
@@ -131,25 +146,35 @@ function BlockView({ block: b, accent }: { block: Block; accent: string }) {
       return (
         <figure className="my-5">
           {Fig ? <Fig /> : <p className="text-sm text-rose-600">Missing figure: {b.name}</p>}
-          {b.caption && <figcaption className="mt-2 text-center text-sm text-navy-700/60">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="mt-2 text-center text-sm text-ink-soft/80">{b.caption}</figcaption>}
         </figure>
       )
     }
   }
 }
 
-function Transcript({ track, md }: { track: number; md: string }) {
+function Transcript({ track, md, guard }: { track: number; md: string; guard?: string }) {
   const [open, setOpen] = useState(false)
+  const { quizBest } = useProgress()
+  const locked = Boolean(guard && !quizBest.has(guard))
   return (
-    <div className="my-4 rounded-2xl bg-white ring-1 ring-navy-900/10">
-      <button onClick={() => setOpen((o) => !o)} className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-sm font-semibold">
-        <span>📄 Transcript · Track {String(track).padStart(2, '0')}</span>
-        <motion.span animate={{ rotate: open ? 180 : 0 }}>⌄</motion.span>
+    <div className={cx('my-4 rounded-2xl ring-1 ring-line/10', locked ? 'bg-line/[0.03]' : 'bg-surface')}>
+      <button
+        onClick={() => !locked && setOpen((o) => !o)}
+        disabled={locked}
+        aria-expanded={open}
+        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold disabled:cursor-not-allowed"
+      >
+        <span>
+          {locked ? '🔒' : '📄'} Transcript · Track {String(track).padStart(2, '0')}
+          {locked && <span className="ml-2 font-normal text-ink-soft/80">Check your answers above to unlock</span>}
+        </span>
+        {!locked && <motion.span animate={{ rotate: open ? 180 : 0 }}>⌄</motion.span>}
       </button>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-            <Md text={md} className="border-t border-navy-900/5 px-4 py-4 text-sm leading-relaxed text-navy-700" />
+            <Md text={md} className="border-t border-line/5 px-4 py-4 text-sm leading-relaxed text-ink-soft" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -157,22 +182,28 @@ function Transcript({ track, md }: { track: number; md: string }) {
   )
 }
 
-function Reflect({ prompt, model, accent }: { prompt: string; model?: string; accent: string }) {
-  const [text, setText] = useState('')
+function Reflect({ prompt, model, accent, noteId }: { prompt: string; model?: string; accent: string; noteId: string }) {
+  const note = useNote(noteId)
   const [show, setShow] = useState(false)
   return (
-    <div className="my-6 rounded-2xl bg-white p-5 ring-1 ring-navy-900/10">
+    <div className="my-6 rounded-2xl bg-surface p-5 ring-1 ring-line/10">
       <p className="mb-1 text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>
         ✏️ Your turn
       </p>
       <Md text={prompt} />
       <textarea
-        value={text}
-        onChange={(e) => setText(e.target.value)}
+        value={note.text}
+        onChange={(e) => note.update(e.target.value)}
         rows={4}
-        placeholder="Write your notes here…"
-        className="mt-3 w-full rounded-xl bg-cam-50 p-3 text-sm outline-none ring-1 ring-cam-100 focus:bg-white focus:ring-2 focus:ring-cam-400"
+        aria-label="Your notes"
+        placeholder={note.status === 'loading' ? 'Loading your notes…' : 'Write your notes here…'}
+        className="mt-3 w-full rounded-xl bg-cam-50 p-3 text-sm text-ink outline-none ring-1 ring-cam-100 placeholder:text-ink-soft/70 focus:bg-surface focus:ring-2 focus:ring-cam-400"
       />
+      {note.canSave && (
+        <p className="mt-1 h-4 text-right text-[11px] text-ink-soft/80" aria-live="polite">
+          {note.status === 'saving' ? 'Saving…' : note.status === 'saved' ? '✓ Saved to your account' : note.status === 'error' ? '⚠ Couldn’t save, check your connection' : ''}
+        </p>
+      )}
       {model && (
         <>
           <Button variant="secondary" size="sm" className="mt-2" onClick={() => setShow((s) => !s)}>

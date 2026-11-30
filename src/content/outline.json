@@ -1,0 +1,994 @@
+[
+ {
+  "id": "listening",
+  "title": "IELTS Listening",
+  "tagline": "Hear it once, get it right",
+  "description": "Eight units that build every skill the Listening paper tests: predicting, spelling, numbers, paraphrase, maps, processes, opinions and lectures. Real Cambridge recordings with auto-marked exercises.",
+  "emoji": "🎧",
+  "available": true,
+  "outcomes": [
+   "Predict what you will hear before the recording starts",
+   "Spell names and write numbers without losing marks",
+   "Spot distractors and paraphrase like an examiner",
+   "Follow directions on maps and plans",
+   "Understand opinions, decisions and academic lectures"
+  ],
+  "units": [
+   {
+    "id": "listening-1",
+    "number": 1,
+    "title": "Getting ready to listen",
+    "summary": "Learn how the Listening test works, predict the context, spell names correctly and catch every number.",
+    "skills": [
+     "Understanding the context",
+     "Correct spelling",
+     "Listening for details",
+     "Numbers"
+    ],
+    "lessons": [
+     {
+      "id": "l1-0",
+      "title": "How the Listening test works",
+      "minutes": 8,
+      "quizIds": [
+       "l1-0.check"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l1-1",
+      "title": "Understanding the context",
+      "minutes": 10,
+      "quizIds": [
+       "l1-1.1",
+       "l1-1.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l1-2",
+      "title": "Using the correct spelling",
+      "minutes": 12,
+      "quizIds": [
+       "l1-2.1",
+       "l1-2.2",
+       "l1-2.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l1-3",
+      "title": "Writing numbers",
+      "minutes": 15,
+      "quizIds": [
+       "l1-3.1",
+       "l1-3.3",
+       "l1-3.5"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-2",
+    "number": 2,
+    "title": "Following a conversation",
+    "summary": "Tell speakers apart, understand what each one is trying to do, and use table headings to follow the conversation.",
+    "skills": [
+     "Identifying the speakers",
+     "Identifying function",
+     "Matching",
+     "Completing notes and tables"
+    ],
+    "lessons": [
+     {
+      "id": "l2-1",
+      "title": "Identifying the speakers",
+      "minutes": 12,
+      "quizIds": [
+       "l2-1.2",
+       "l2-1.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l2-2",
+      "title": "Identifying function",
+      "minutes": 15,
+      "quizIds": [
+       "l2-2.1",
+       "l2-2.2",
+       "l2-2.3",
+       "l2-2.4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l2-3",
+      "title": "Understanding categories",
+      "minutes": 12,
+      "quizIds": [
+       "l2-3.1",
+       "l2-3.2",
+       "l2-3.3"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-3",
+    "number": 3,
+    "title": "Recognising paraphrase",
+    "summary": "Spot the distractors, hear the same idea in different words, and pick the right options from a list.",
+    "skills": [
+     "Identifying distractors",
+     "Recognising paraphrase",
+     "Selecting from a list",
+     "Sentence completion"
+    ],
+    "lessons": [
+     {
+      "id": "l3-1",
+      "title": "Identifying distractors",
+      "minutes": 12,
+      "quizIds": [
+       "l3-1.1"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l3-2",
+      "title": "Recognising paraphrase",
+      "minutes": 15,
+      "quizIds": [
+       "l3-2.1",
+       "l3-2.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l3-3",
+      "title": "Selecting from a list",
+      "minutes": 12,
+      "quizIds": [
+       "l3-3.2",
+       "l3-3.3"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-4",
+    "number": 4,
+    "title": "Places and directions",
+    "summary": "Read maps and plans, follow directions, and label a map from a list of options.",
+    "skills": [
+     "Describing a place",
+     "Following directions",
+     "Labelling a map",
+     "Multiple choice"
+    ],
+    "lessons": [
+     {
+      "id": "l4-1",
+      "title": "Describing a place",
+      "minutes": 14,
+      "quizIds": [
+       "l4-1.1",
+       "l4-1.4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l4-2",
+      "title": "Following directions",
+      "minutes": 10,
+      "quizIds": [
+       "l4-2.1"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l4-3",
+      "title": "Labelling a map",
+      "minutes": 12,
+      "quizIds": [
+       "l4-3.2"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-5",
+    "number": 5,
+    "title": "Listening for actions and processes",
+    "summary": "Name the parts of a machine, follow how it moves, and track each step of a process.",
+    "skills": [
+     "Understanding mechanical parts",
+     "Describing actions",
+     "Describing a process",
+     "Labelling a diagram"
+    ],
+    "lessons": [
+     {
+      "id": "l5-1",
+      "title": "Understanding mechanical parts",
+      "minutes": 16,
+      "quizIds": [
+       "l5-1.1",
+       "l5-1.2",
+       "l5-1.3",
+       "l5-1.4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l5-2",
+      "title": "Describing an action or process",
+      "minutes": 10,
+      "quizIds": [
+       "l5-2.1",
+       "l5-2.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l5-3",
+      "title": "Describing a process",
+      "minutes": 8,
+      "quizIds": [
+       "l5-3.2"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-6",
+    "number": 6,
+    "title": "Attitude and opinion",
+    "summary": "Hear how strongly people agree, follow suggestions and persuasion, and catch the final decision.",
+    "skills": [
+     "Identifying attitudes and opinions",
+     "Persuading and suggesting",
+     "Reaching a decision",
+     "Matching"
+    ],
+    "lessons": [
+     {
+      "id": "l6-1",
+      "title": "Identifying attitudes and opinions",
+      "minutes": 15,
+      "quizIds": [
+       "l6-1.1",
+       "l6-1.2",
+       "l6-1.3",
+       "l6-1.4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l6-2",
+      "title": "Persuading and suggesting",
+      "minutes": 15,
+      "quizIds": [
+       "l6-2.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l6-3",
+      "title": "Reaching a decision",
+      "minutes": 10,
+      "quizIds": [
+       "l6-3.2"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-7",
+    "number": 7,
+    "title": "Following a lecture or talk",
+    "summary": "Separate main ideas from extra details, follow how ideas connect, and handle technical explanations.",
+    "skills": [
+     "Identifying main ideas",
+     "How ideas are connected",
+     "Understanding an explanation",
+     "Summary completion",
+     "Short answers"
+    ],
+    "lessons": [
+     {
+      "id": "l7-1",
+      "title": "Identifying main ideas",
+      "minutes": 18,
+      "quizIds": [
+       "l7-1.1",
+       "l7-1.2",
+       "l7-1.5"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l7-2",
+      "title": "Understanding how ideas are connected",
+      "minutes": 12,
+      "quizIds": [
+       "l7-2.1",
+       "l7-2.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l7-3",
+      "title": "Understanding an explanation",
+      "minutes": 10,
+      "quizIds": [
+       "l7-3.1",
+       "l7-3.2"
+      ],
+      "passages": 0
+     }
+    ]
+   },
+   {
+    "id": "listening-8",
+    "number": 8,
+    "title": "Contrasting ideas",
+    "summary": "Use signposting words, compare and contrast ideas in a table, and let note headings guide you through a lecture.",
+    "skills": [
+     "Signposting words",
+     "Comparing and contrasting",
+     "Using notes to follow a talk",
+     "Table and notes completion"
+    ],
+    "lessons": [
+     {
+      "id": "l8-1",
+      "title": "Signposting words",
+      "minutes": 10,
+      "quizIds": [
+       "l8-1.1",
+       "l8-1.2",
+       "l8-1.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l8-2",
+      "title": "Comparing and contrasting ideas",
+      "minutes": 15,
+      "quizIds": [
+       "l8-2.1",
+       "l8-2.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "l8-3",
+      "title": "Using notes to follow a talk",
+      "minutes": 15,
+      "quizIds": [
+       "l8-3.1",
+       "l8-3.2"
+      ],
+      "passages": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reading",
+  "title": "IELTS Reading",
+  "tagline": "Read smarter, not slower",
+  "description": "Eight units that take you from skimming at exam speed to True/False/Not Given, matching headings, multiple choice and General Training texts, with a passage reader you can keep open while you answer.",
+  "emoji": "📖",
+  "available": true,
+  "outcomes": [
+   "Skim 100 words in 30 seconds and find information fast",
+   "Use headings, footnotes and context to understand new words",
+   "Answer True/False/Not Given and Yes/No/Not Given with confidence",
+   "Match headings, information and features to paragraphs",
+   "Handle General Training and work-related texts"
+  ],
+  "units": [
+   {
+    "id": "reading-1",
+    "number": 1,
+    "title": "Reading strategies",
+    "summary": "Use the features of a passage, understand explanations, skim at exam speed and answer global questions.",
+    "skills": [
+     "Features of a passage",
+     "Understanding explanations",
+     "Skimming and speed reading",
+     "Global understanding"
+    ],
+    "lessons": [
+     {
+      "id": "r1-0",
+      "title": "How the Reading test works",
+      "minutes": 8,
+      "quizIds": [
+       "r1-0.check"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "r1-1",
+      "title": "Using the features of a passage",
+      "minutes": 14,
+      "quizIds": [
+       "r1-1.1",
+       "r1-1.2",
+       "r1-1.3",
+       "r1-1.4",
+       "r1-1.5"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r1-2",
+      "title": "Skimming and speed reading",
+      "minutes": 12,
+      "quizIds": [
+       "r1-2.2",
+       "r1-2.3"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r1-3",
+      "title": "Global understanding",
+      "minutes": 6,
+      "quizIds": [
+       "r1-3.1"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-2",
+    "number": 2,
+    "title": "Descriptive passages",
+    "summary": "Scan for details, copy words from the passage correctly, and complete sentences, flow-charts, notes and diagrams.",
+    "skills": [
+     "Scanning for detail",
+     "Short-answer questions",
+     "Sentence completion",
+     "Flow-chart, notes and diagram completion"
+    ],
+    "lessons": [
+     {
+      "id": "r2-1",
+      "title": "Scanning for detail",
+      "minutes": 8,
+      "quizIds": [
+       "r2-1.1",
+       "r2-1.2"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r2-2",
+      "title": "Using words from the passage",
+      "minutes": 14,
+      "quizIds": [
+       "r2-2.1"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r2-3",
+      "title": "Sentence and flow-chart completion",
+      "minutes": 16,
+      "quizIds": [
+       "r2-3.4",
+       "r2-3.7"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r2-4",
+      "title": "Note completion",
+      "minutes": 10,
+      "quizIds": [
+       "r2-3.9"
+      ],
+      "passages": 2
+     },
+     {
+      "id": "r2-5",
+      "title": "Diagram completion",
+      "minutes": 10,
+      "quizIds": [
+       "r2-3.12",
+       "r2-3.13"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-3",
+    "number": 3,
+    "title": "Understanding the main ideas",
+    "summary": "Match headings to paragraphs, pick the main point in multiple choice, and master True / False / Not Given.",
+    "skills": [
+     "Main vs supporting ideas",
+     "Matching headings",
+     "Multiple choice",
+     "True / False / Not Given"
+    ],
+    "lessons": [
+     {
+      "id": "r3-1",
+      "title": "Matching headings",
+      "minutes": 16,
+      "quizIds": [
+       "r3-1.1",
+       "r3-1.3",
+       "r3-1.5"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r3-2",
+      "title": "Understanding the main points",
+      "minutes": 12,
+      "quizIds": [
+       "r3-2.3"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r3-3",
+      "title": "True / False / Not Given",
+      "minutes": 15,
+      "quizIds": [
+       "r3-3.2"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-4",
+    "number": 4,
+    "title": "Locating and matching information",
+    "summary": "Recognise types of information, find which paragraph contains each one, and match sentence endings.",
+    "skills": [
+     "Types of information",
+     "Matching information",
+     "Connecting ideas",
+     "Matching sentence endings"
+    ],
+    "lessons": [
+     {
+      "id": "r4-1",
+      "title": "Identifying types of information",
+      "minutes": 12,
+      "quizIds": [
+       "r4-1.1",
+       "r4-1.3"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r4-2",
+      "title": "Locating and matching information",
+      "minutes": 18,
+      "quizIds": [
+       "r4-2.1",
+       "r4-2.3",
+       "r4-2.4"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r4-3",
+      "title": "Matching sentence endings",
+      "minutes": 12,
+      "quizIds": [
+       "r4-3.1",
+       "r4-3.2"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-5",
+    "number": 5,
+    "title": "Discursive passages",
+    "summary": "Follow arguments through cohesive devices, spot whose opinion is whose, and match features to people.",
+    "skills": [
+     "Cohesive devices",
+     "Theories and opinions",
+     "Matching features",
+     "Matching sentence endings"
+    ],
+    "lessons": [
+     {
+      "id": "r5-1",
+      "title": "Discursive passages and cohesive devices",
+      "minutes": 18,
+      "quizIds": [
+       "r5-1.1",
+       "r5-1.2",
+       "r5-1.3",
+       "r5-1.4"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r5-2",
+      "title": "Identifying theories and opinions",
+      "minutes": 12,
+      "quizIds": [
+       "r5-2.1",
+       "r5-2.3"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r5-3",
+      "title": "Matching features",
+      "minutes": 16,
+      "quizIds": [
+       "r5-3.2",
+       "r5-3.4",
+       "r5-3.5"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-6",
+    "number": 6,
+    "title": "Multiple-choice questions",
+    "summary": "Read connected sentences carefully, handle “choose TWO” questions, and identify the writer’s purpose and opinion.",
+    "skills": [
+     "Understanding longer text",
+     "Choose-two multiple choice",
+     "Writer’s purpose",
+     "Tone and attitude"
+    ],
+    "lessons": [
+     {
+      "id": "r6-1",
+      "title": "Understanding longer pieces of text",
+      "minutes": 10,
+      "quizIds": [
+       "r6-1.3"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r6-2",
+      "title": "Choose TWO answers",
+      "minutes": 10,
+      "quizIds": [
+       "r6-2.3"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r6-3",
+      "title": "Identifying a writer’s purpose",
+      "minutes": 10,
+      "quizIds": [
+       "r6-3.3",
+       "r6-3.4"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-7",
+    "number": 7,
+    "title": "Opinions and attitudes",
+    "summary": "Read argumentative texts for tone, tell views from claims, answer Yes/No/Not Given, and complete summaries.",
+    "skills": [
+     "Argumentative texts",
+     "Views vs claims",
+     "Yes / No / Not Given",
+     "Summary completion"
+    ],
+    "lessons": [
+     {
+      "id": "r7-1",
+      "title": "Argumentative texts",
+      "minutes": 12,
+      "quizIds": [
+       "r7-1.1"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r7-2",
+      "title": "Yes / No / Not Given",
+      "minutes": 15,
+      "quizIds": [
+       "r7-2.1",
+       "r7-2.2"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r7-3",
+      "title": "Summary completion",
+      "minutes": 15,
+      "quizIds": [
+       "r7-3.1",
+       "r7-3.3",
+       "r7-3.6"
+      ],
+      "passages": 1
+     }
+    ]
+   },
+   {
+    "id": "reading-8",
+    "number": 8,
+    "title": "General Training Reading",
+    "summary": "The three General Training sections: everyday texts, multiple short texts, work-related texts and one long passage.",
+    "skills": [
+     "The GT Reading paper",
+     "Scanning for detail",
+     "Multiple texts",
+     "Work-related texts",
+     "Matching"
+    ],
+    "lessons": [
+     {
+      "id": "r8-1",
+      "title": "The General Training paper: Section 1",
+      "minutes": 16,
+      "quizIds": [
+       "r8-1.1",
+       "r8-1.2",
+       "r8-1.5",
+       "r8-1.6",
+       "r8-1.9"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r8-2",
+      "title": "Dealing with multiple texts",
+      "minutes": 10,
+      "quizIds": [
+       "r8-2.2",
+       "r8-2.4"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r8-3",
+      "title": "Work-related texts (Section 2)",
+      "minutes": 20,
+      "quizIds": [
+       "r8-3.1",
+       "r8-3.3",
+       "r8-3.5"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "r8-4",
+      "title": "Section 3: one long passage",
+      "minutes": 25,
+      "quizIds": [
+       "r8-3.8",
+       "r8-3.10",
+       "r8-3.12"
+      ],
+      "passages": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "writing",
+  "title": "IELTS Writing",
+  "tagline": "Plan it, write it, check it",
+  "description": "Task 1 charts, diagrams, maps and letters, and Task 2 essays, with model answers and band checklists.",
+  "emoji": "✍️",
+  "available": false,
+  "outcomes": [],
+  "units": [
+   {
+    "id": "writing-1",
+    "number": 1,
+    "title": "Task 1: Describing a chart, table or graph",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-2",
+    "number": 2,
+    "title": "Task 1: Comparing and contrasting",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-3",
+    "number": 3,
+    "title": "Task 1: Describing diagrams",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-4",
+    "number": 4,
+    "title": "Task 1: Describing maps",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-5",
+    "number": 5,
+    "title": "General Training Task 1: A letter",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-6",
+    "number": 6,
+    "title": "Task 2: Getting ready to write",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-7",
+    "number": 7,
+    "title": "Task 2: Expressing your ideas clearly",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "writing-8",
+    "number": 8,
+    "title": "Task 2: Checking and correcting",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   }
+  ]
+ },
+ {
+  "id": "speaking",
+  "title": "IELTS Speaking",
+  "tagline": "Speak with confidence",
+  "description": "All three parts of the Speaking test with 17 real exam videos, recording practice and self-assessment.",
+  "emoji": "🎤",
+  "available": false,
+  "outcomes": [],
+  "units": [
+   {
+    "id": "speaking-1",
+    "number": 1,
+    "title": "Part 1: Familiar topics",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "speaking-2",
+    "number": 2,
+    "title": "Part 2: Giving a talk",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "speaking-3",
+    "number": 3,
+    "title": "Part 3: Abstract topics",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "speaking-4",
+    "number": 4,
+    "title": "Checking, correcting and assessing",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   }
+  ]
+ },
+ {
+  "id": "tests",
+  "title": "Practice Tests",
+  "tagline": "The real thing, timed",
+  "description": "Eight full practice tests with exam timing and band score estimates. Test 1 is fully guided.",
+  "emoji": "🏁",
+  "available": false,
+  "outcomes": [],
+  "units": [
+   {
+    "id": "test-1",
+    "number": 1,
+    "title": "Practice Test 1 (guided)",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-2",
+    "number": 2,
+    "title": "Practice Test 2",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-3",
+    "number": 3,
+    "title": "Practice Test 3",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-4",
+    "number": 4,
+    "title": "Practice Test 4",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-5",
+    "number": 5,
+    "title": "Practice Test 5",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-6",
+    "number": 6,
+    "title": "Practice Test 6",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-7",
+    "number": 7,
+    "title": "Practice Test 7",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-8",
+    "number": 8,
+    "title": "Practice Test 8",
+    "summary": "",
+    "skills": [],
+    "lessons": []
+   }
+  ]
+ }
+]

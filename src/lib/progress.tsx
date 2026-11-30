@@ -30,11 +30,16 @@ type ProgressState = {
 }
 
 const ProgressContext = createContext<ProgressState | null>(null)
+
+/** Local development preview (/dev/…): never read or write anyone's real progress. */
+export function isDryRun() {
+  return import.meta.env.DEV && window.location.pathname.includes('/dev/')
+}
 let celebrationId = 1
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const { profile } = useAuth()
-  const userId = profile?.status === 'approved' ? profile.id : null
+  const userId = profile?.status === 'approved' && !isDryRun() ? profile.id : null
 
   const [ready, setReady] = useState(false)
   const [completed, setCompleted] = useState<Set<string>>(new Set())
@@ -177,14 +182,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const recordQuiz = useCallback(
     async (quizId: string, score: number, max: number, answers: Record<string, unknown>) => {
-      if (!userId) return
-      await supabase.from('quiz_attempts').insert({ user_id: userId, quiz_id: quizId, score, max_score: max, answers })
+      // Remember the check locally first (unlocks transcripts / completion even before saving).
       setQuizBest((m) => {
         const b = m.get(quizId)
         const n = new Map(m)
         n.set(quizId, { score: Math.max(b?.score ?? 0, score), max, attempts: (b?.attempts ?? 0) + 1 })
         return n
       })
+      if (!userId) return
+      await supabase.from('quiz_attempts').insert({ user_id: userId, quiz_id: quizId, score, max_score: max, answers })
       await award('quiz', quizId, score * XP.quizPerCorrect, 'Exercise checked')
       if (score === max && max > 0) await award('perfect', quizId, XP.perfectBonus, 'Perfect score!')
     },

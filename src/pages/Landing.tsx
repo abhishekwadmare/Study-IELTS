@@ -19,7 +19,7 @@ const features = [
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-[#f7f9fc]">
+    <div className="min-h-screen bg-page">
       <header className="relative overflow-hidden bg-navy-900 text-white">
         <motion.div
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cam-500/30 blur-3xl"
@@ -88,11 +88,11 @@ export default function Landing() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 + i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="rounded-2xl bg-white p-5 shadow-lg shadow-navy-900/5 ring-1 ring-navy-900/5"
+                className="rounded-2xl bg-surface p-5 shadow-lg shadow-navy-900/5 ring-1 ring-line/5"
               >
                 <div className={`grid h-12 w-12 place-items-center rounded-xl text-2xl ${st.soft}`}>{st.emoji}</div>
                 <h2 className="mt-4 text-lg font-bold">{st.label}</h2>
-                <p className="text-sm text-navy-700/70">
+                <p className="text-sm text-ink-soft/80">
                   {s.units} units · {s.extra}
                 </p>
                 <div className={`mt-4 h-1.5 rounded-full ${st.bg}`} />
@@ -112,7 +112,7 @@ export default function Landing() {
             >
               <div className="text-3xl">{f.icon}</div>
               <h3 className="mt-2 font-bold">{f.title}</h3>
-              <p className="text-sm text-navy-700/70">{f.text}</p>
+              <p className="text-sm text-ink-soft/80">{f.text}</p>
             </motion.div>
           ))}
         </section>
@@ -120,7 +120,7 @@ export default function Landing() {
         <section className="mt-16 rounded-3xl bg-gradient-to-br from-cam-500 to-navy-800 p-8 text-center text-white sm:p-12">
           <h2 className="text-2xl font-extrabold sm:text-3xl">Ready when you are</h2>
           <p className="mx-auto mt-2 max-w-md text-cam-100">Sign up in a minute. Your account is activated once the course admin approves it.</p>
-          <ButtonLink to="/signup" variant="secondary" className="mt-6 px-6 py-3.5 text-base">
+          <ButtonLink to="/signup" variant="light" className="mt-6 px-6 py-3.5 text-base">
             Get started
           </ButtonLink>
         </section>
@@ -133,8 +133,8 @@ export default function Landing() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-navy-900/10 bg-white">
-      <div className="mx-auto max-w-5xl px-4 py-6 text-center text-xs text-navy-700/70 sm:px-6">
+    <footer className="border-t border-line/10 bg-surface">
+      <div className="mx-auto max-w-5xl px-4 py-6 text-center text-xs text-ink-soft/80 sm:px-6">
         Study IELTS is a personal study platform inspired by <em>The Official Cambridge Guide to IELTS</em> by Pauline Cullen, Amanda French
         and Vanessa Jakeman (Cambridge University Press). Not affiliated with or endorsed by Cambridge University Press &amp; Assessment, the
         British Council or IDP.

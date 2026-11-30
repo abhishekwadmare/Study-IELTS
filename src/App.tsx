@@ -1,17 +1,25 @@
-import type { ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { MotionConfig } from 'motion/react'
 import { AuthProvider, useAuth } from './lib/auth'
 import { ProgressProvider } from './lib/progress'
 import { supabaseConfigured } from './lib/supabase'
 import { FullPageSpinner } from './components/ui'
 import { AppLayout } from './layouts/AppLayout'
-import Landing from './pages/Landing'
-import { Forgot, Login, Pending, ResetPassword, Signup } from './pages/Auth'
 import Dashboard from './pages/Dashboard'
-import { Catalogue, CoursePage } from './pages/Courses'
-import LessonPage from './pages/Lesson'
-import Admin from './pages/Admin'
-import ProfilePage from './pages/Profile'
+
+// Pages that aren't needed on first load are downloaded on demand.
+const Landing = lazy(() => import('./pages/Landing'))
+const Login = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Login })))
+const Signup = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Signup })))
+const Forgot = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Forgot })))
+const ResetPassword = lazy(() => import('./pages/Auth').then((m) => ({ default: m.ResetPassword })))
+const Pending = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Pending })))
+const Catalogue = lazy(() => import('./pages/Courses').then((m) => ({ default: m.Catalogue })))
+const CoursePage = lazy(() => import('./pages/Courses').then((m) => ({ default: m.CoursePage })))
+const LessonPage = lazy(() => import('./pages/Lesson'))
+const Admin = lazy(() => import('./pages/Admin'))
+const ProfilePage = lazy(() => import('./pages/Profile'))
 
 function RequireApproved({ children }: { children: ReactNode }) {
   const { loading, session, profile } = useAuth()
@@ -38,7 +46,7 @@ function SetupNeeded() {
     <div className="grid min-h-screen place-items-center p-6 text-center">
       <div>
         <h1 className="text-2xl font-extrabold">Supabase is not configured</h1>
-        <p className="mt-2 text-navy-700/70">
+        <p className="mt-2 text-ink-soft/80">
           Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to <code>.env.local</code> (see <code>.env.example</code>).
         </p>
       </div>
@@ -49,42 +57,49 @@ function SetupNeeded() {
 export default function App() {
   if (!supabaseConfigured) return <SetupNeeded />
   return (
-    <AuthProvider>
-      <ProgressProvider>
-        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/forgot" element={<Forgot />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/pending" element={<Pending />} />
-            <Route
-              element={
-                <RequireApproved>
-                  <AppLayout />
-                </RequireApproved>
-              }
-            >
-              <Route path="/home" element={<Dashboard />} />
-              <Route path="/courses" element={<Catalogue />} />
-              <Route path="/courses/:courseId" element={<CoursePage />} />
-              <Route path="/learn/:courseId/:lessonId" element={<LessonPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route
-                path="/admin"
-                element={
-                  <RequireAdmin>
-                    <Admin />
-                  </RequireAdmin>
-                }
-              />
-            </Route>
-            {import.meta.env.DEV && <Route path="/dev/learn/:courseId/:lessonId" element={<LessonPage />} />}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </ProgressProvider>
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <ProgressProvider>
+          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <Suspense fallback={<FullPageSpinner />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
+                <Route path="/forgot" element={<Forgot />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="/pending" element={<Pending />} />
+                <Route
+                  element={
+                    <RequireApproved>
+                      <AppLayout />
+                    </RequireApproved>
+                  }
+                >
+                  <Route path="/home" element={<Dashboard />} />
+                  <Route path="/courses" element={<Catalogue />} />
+                  <Route path="/courses/:courseId" element={<CoursePage />} />
+                  <Route path="/learn/:courseId/:lessonId" element={<LessonPage />} />
+                  <Route path="/profile" element={<ProfilePage />} />
+                  <Route
+                    path="/admin"
+                    element={
+                      <RequireAdmin>
+                        <Admin />
+                      </RequireAdmin>
+                    }
+                  />
+                </Route>
+                {import.meta.env.DEV && <Route path="/dev/learn/:courseId/:lessonId" element={<LessonPage />} />}
+                {import.meta.env.DEV && <Route path="/dev/home" element={<Dashboard />} />}
+                {import.meta.env.DEV && <Route path="/dev/courses/:courseId" element={<CoursePage />} />}
+                {import.meta.env.DEV && <Route path="/dev/profile" element={<ProfilePage />} />}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </ProgressProvider>
+      </AuthProvider>
+    </MotionConfig>
   )
 }

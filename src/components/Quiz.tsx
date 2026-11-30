@@ -5,6 +5,7 @@ import { normalise } from '../lib/gamify'
 import { useProgress } from '../lib/progress'
 import { Button, Inline, cx } from './ui'
 import { fireConfetti } from './Celebrations'
+import { sfx } from '../lib/sounds'
 
 type Answer = number | number[] | string | undefined
 
@@ -35,7 +36,7 @@ function correctText(q: Question): string {
   }
 }
 
-export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: string }) {
+export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; accent?: string; onChecked?: (quizId: string) => void }) {
   const { recordQuiz, quizBest } = useProgress()
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [checked, setChecked] = useState(false)
@@ -55,7 +56,12 @@ export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: strin
   const check = async () => {
     setChecked(true)
     setSaving(true)
-    if (score === max) fireConfetti(100)
+    if (score === max) {
+      fireConfetti(100)
+      sfx.correct()
+    } else if (score >= max / 2) sfx.partial()
+    else sfx.wrong()
+    onChecked?.(quiz.id)
     try {
       await recordQuiz(quiz.id, score, max, answers)
     } finally {
@@ -72,8 +78,8 @@ export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: strin
   const hasMatch = quiz.questions.some((q) => q.kind === 'match')
 
   return (
-    <section className="my-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-navy-900/8">
-      <header className="flex items-start justify-between gap-3 border-b border-navy-900/5 px-5 py-4" style={{ background: `${accent}0d` }}>
+    <section id={`quiz-${quiz.id}`} className="my-6 scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-sm ring-1 ring-line/8">
+      <header className="flex items-start justify-between gap-3 border-b border-line/5 px-5 py-4" style={{ background: `${accent}0d` }}>
         <div>
           <h3 className="flex items-center gap-2 text-base font-bold">
             <span className="grid h-7 w-7 place-items-center rounded-lg text-sm text-white" style={{ background: accent }}>
@@ -81,10 +87,10 @@ export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: strin
             </span>
             {quiz.title}
           </h3>
-          {quiz.instructions && <p className="mt-1.5 text-sm text-navy-700/80">{quiz.instructions}</p>}
+          {quiz.instructions && <p className="mt-1.5 text-sm text-ink-soft/80">{quiz.instructions}</p>}
         </div>
         {best && (
-          <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-navy-700 ring-1 ring-navy-900/10">
+          <span className="shrink-0 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line/10">
             Best {best.score}/{best.max}
           </span>
         )}
@@ -104,7 +110,7 @@ export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: strin
         </div>
       )}
 
-      <ol className="divide-y divide-navy-900/5">
+      <ol className="divide-y divide-line/5">
         {quiz.questions.map((q, i) => (
           <QuestionRow
             key={q.id}
@@ -119,7 +125,7 @@ export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: strin
         ))}
       </ol>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-navy-900/5 bg-navy-900/[0.02] px-5 py-4">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line/5 bg-line/[0.02] px-5 py-4">
         <AnimatePresence mode="wait">
           {checked ? (
             <motion.div key="score" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3">
@@ -128,21 +134,21 @@ export function Quiz({ quiz, accent = '#1e6fd9' }: { quiz: QuizT; accent?: strin
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                 className={cx(
-                  'grid h-12 w-12 place-items-center rounded-full text-lg font-extrabold text-white',
-                  score === max ? 'bg-emerald-500' : score >= max / 2 ? 'bg-gold' : 'bg-rose-500',
+                  'grid h-12 w-12 place-items-center rounded-full text-lg font-extrabold',
+                  score === max ? 'bg-emerald-600 text-white' : score >= max / 2 ? 'bg-gold text-navy-950' : 'bg-rose-600 text-white',
                 )}
               >
                 {score}
               </motion.span>
               <div className="text-sm">
                 <p className="font-bold">{score === max ? 'Perfect! 🎉' : score >= max / 2 ? 'Nice work! 💪' : 'Keep practising 🌱'}</p>
-                <p className="text-navy-700/70">
+                <p className="text-ink-soft/80">
                   {score} of {max} correct
                 </p>
               </div>
             </motion.div>
           ) : (
-            <motion.p key="count" className="text-sm text-navy-700/70">
+            <motion.p key="count" className="text-sm text-ink-soft/80">
               {answered}/{max} answered
             </motion.p>
           )}
@@ -191,7 +197,7 @@ function QuestionRow({
         <span
           className={cx(
             'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold',
-            state === 'idle' && 'bg-navy-900/5 text-navy-700',
+            state === 'idle' && 'bg-line/5 text-ink-soft',
             state === 'right' && 'bg-emerald-500 text-white',
             state === 'wrong' && 'bg-rose-500 text-white',
           )}
@@ -208,7 +214,7 @@ function QuestionRow({
           )}
 
           {(q.kind === 'choice' || q.kind === 'multi') && (
-            <div className={cx('mt-3 grid gap-2', q.options.every((o) => o.length < 14) && 'sm:flex sm:flex-wrap')}>
+            <div className={cx('mt-3 grid gap-2', q.options.every((o) => o.length < 14) && 'flex flex-wrap')}>
               {q.options.map((opt, i) => {
                 const selected = q.kind === 'multi' ? ((value as number[]) ?? []).includes(i) : value === i
                 const isAnswer = q.kind === 'multi' ? q.answer.includes(i) : q.answer === i
@@ -217,6 +223,7 @@ function QuestionRow({
                     key={i}
                     whileTap={{ scale: 0.97 }}
                     disabled={checked}
+                    aria-pressed={selected}
                     onClick={() => {
                       if (q.kind === 'multi') {
                         const cur = (value as number[]) ?? []
@@ -225,18 +232,18 @@ function QuestionRow({
                     }}
                     className={cx(
                       'flex cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm ring-1 transition disabled:cursor-default',
-                      !checked && !selected && 'bg-white ring-navy-900/10 hover:bg-cam-50 hover:ring-cam-400',
+                      !checked && !selected && 'bg-surface ring-line/10 hover:bg-cam-50 hover:ring-cam-400',
                       !checked && selected && 'text-white ring-transparent',
                       checked && isAnswer && 'bg-emerald-500 text-white ring-emerald-500',
                       checked && selected && !isAnswer && 'bg-rose-100 text-rose-800 ring-rose-300 line-through',
-                      checked && !selected && !isAnswer && 'bg-white opacity-60 ring-navy-900/10',
+                      checked && !selected && !isAnswer && 'bg-surface opacity-60 ring-line/10',
                     )}
                     style={!checked && selected ? { background: accent } : undefined}
                   >
                     <span
                       className={cx(
                         'grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs font-bold',
-                        selected || (checked && isAnswer) ? 'bg-white/25' : 'bg-navy-900/5',
+                        selected || (checked && isAnswer) ? 'bg-white/25' : 'bg-line/5',
                       )}
                     >
                       {String.fromCharCode(65 + i)}
@@ -258,14 +265,16 @@ function QuestionRow({
                     key={i}
                     whileTap={{ scale: 0.9 }}
                     disabled={checked}
+                    aria-pressed={selected}
+                    aria-label={`${q.prompt.replace(/\*/g, '')}: ${opt}`}
                     onClick={() => onChange(i)}
                     className={cx(
                       'h-9 min-w-9 cursor-pointer rounded-lg px-2 text-sm font-bold ring-1 transition disabled:cursor-default',
-                      !checked && !selected && 'bg-white ring-navy-900/10 hover:ring-cam-400',
+                      !checked && !selected && 'bg-surface ring-line/10 hover:ring-cam-400',
                       !checked && selected && 'text-white ring-transparent',
                       checked && isAnswer && 'bg-emerald-500 text-white ring-emerald-500',
                       checked && selected && !isAnswer && 'bg-rose-100 text-rose-700 ring-rose-300 line-through',
-                      checked && !selected && !isAnswer && 'opacity-40 ring-navy-900/10',
+                      checked && !selected && !isAnswer && 'opacity-40 ring-line/10',
                     )}
                     style={!checked && selected ? { background: accent } : undefined}
                   >
@@ -279,13 +288,13 @@ function QuestionRow({
           <AnimatePresence>
             {checked && (!correct || q.explain) && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden">
-                <p className="mt-2 text-sm text-navy-700">
+                <p className="mt-2 text-sm text-ink-soft">
                   {!correct && q.kind === 'gap' && (
                     <>
                       Answer: <strong className="text-emerald-700">{correctText(q)}</strong>{' '}
                     </>
                   )}
-                  {q.explain && <span className="text-navy-700/80">💡 {q.explain}</span>}
+                  {q.explain && <span className="text-ink-soft/80">💡 {q.explain}</span>}
                 </p>
               </motion.div>
             )}
@@ -324,7 +333,7 @@ function GapPrompt({
         spellCheck={false}
         className={cx(
           'mx-1 inline-block rounded-lg border-0 px-2 py-1 font-semibold outline-none ring-2 transition',
-          state === 'idle' && 'bg-cam-50 ring-cam-100 focus:bg-white focus:ring-cam-400',
+          state === 'idle' && 'bg-cam-50 ring-cam-100 focus:bg-surface focus:ring-cam-400',
           state === 'right' && 'bg-emerald-100 text-emerald-800 ring-emerald-400',
           state === 'wrong' && 'bg-rose-100 text-rose-800 ring-rose-300',
         )}

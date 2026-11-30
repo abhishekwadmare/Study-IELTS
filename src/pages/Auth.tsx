@@ -1,10 +1,12 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { motion } from 'motion/react'
 import { appUrl, supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { Button, ButtonLink, FullPageSpinner, cx } from '../components/ui'
 import { Logo } from '../layouts/AppLayout'
+import { ConfettiLayer, fireConfetti } from '../components/Celebrations'
+import { sfx } from '../lib/sounds'
 
 function Shell({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
   return (
@@ -39,13 +41,13 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: ReactN
           <p className="mt-10 text-xs text-white/50">Inspired by The Official Cambridge Guide to IELTS</p>
         </div>
       </div>
-      <div className="flex items-center justify-center bg-[#f7f9fc] px-4 py-10">
+      <div className="flex items-center justify-center bg-page px-4 py-10">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-sm">
           <Link to="/" className="mb-8 inline-block lg:hidden">
             <Logo />
           </Link>
           <h1 className="text-3xl font-extrabold">{title}</h1>
-          {subtitle && <p className="mt-2 text-navy-700/70">{subtitle}</p>}
+          {subtitle && <p className="mt-2 text-ink-soft/80">{subtitle}</p>}
           <div className="mt-8">{children}</div>
         </motion.div>
       </div>
@@ -59,7 +61,7 @@ function Field({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> 
       <span className="mb-1.5 block text-sm font-semibold">{label}</span>
       <input
         {...props}
-        className="w-full rounded-xl bg-white px-4 py-3 text-sm outline-none ring-1 ring-navy-900/10 transition focus:ring-2 focus:ring-cam-400"
+        className="w-full rounded-xl bg-surface px-4 py-3 text-sm outline-none ring-1 ring-line/10 transition focus:ring-2 focus:ring-cam-400"
       />
     </label>
   )
@@ -120,7 +122,7 @@ export function Login() {
         <Button type="submit" size="lg" className="w-full" loading={loading}>
           Log in
         </Button>
-        <p className="text-center text-sm text-navy-700/70">
+        <p className="text-center text-sm text-ink-soft/80">
           New here?{' '}
           <Link to="/signup" className="font-semibold text-cam-500 hover:underline">
             Create an account
@@ -191,7 +193,7 @@ export function Signup() {
         <Button type="submit" size="lg" className="w-full" loading={loading}>
           Sign up
         </Button>
-        <p className="text-center text-sm text-navy-700/70">
+        <p className="text-center text-sm text-ink-soft/80">
           Already have an account?{' '}
           <Link to="/login" className="font-semibold text-cam-500 hover:underline">
             Log in
@@ -212,22 +214,24 @@ export function Forgot() {
     e.preventDefault()
     setLoading(true)
     setError(null)
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: appUrl('reset-password') })
+    const { error } = await supabase.rpc('request_password_reset', { p_email: email.trim() })
     setLoading(false)
-    if (error) setError(friendly(error.message))
+    if (error) setError('Something went wrong. Please try again in a minute.')
     else setSent(true)
   }
 
   return (
-    <Shell title="Reset password" subtitle="We’ll email you a link to choose a new one.">
+    <Shell title="Forgot your password?" subtitle="Send a request to the course admin. They’ll set a new password for you and let you know what it is.">
       {sent ? (
-        <Alert kind="ok">If an account exists for {email}, a reset link is on its way.</Alert>
+        <Alert kind="ok">
+          Request sent! The admin will set a new password for <strong>{email}</strong> and tell you. Then log in and change it in your Profile.
+        </Alert>
       ) : (
         <form onSubmit={submit} className="space-y-4">
-          <Field label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Field label="Your account email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           {error && <Alert kind="error">{error}</Alert>}
           <Button type="submit" size="lg" className="w-full" loading={loading}>
-            Send reset link
+            Request a password reset
           </Button>
         </form>
       )}
@@ -279,48 +283,85 @@ export function ResetPassword() {
 export function Pending() {
   const { profile, session, signOut, refreshProfile, loading } = useAuth()
   const [checking, setChecking] = useState(false)
+  const [welcomed, setWelcomed] = useState(false)
+  const status = profile?.status
+
+  // Check for approval every 20 seconds while the tab is visible.
+  useEffect(() => {
+    if (!session || status !== 'pending') return
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') void refreshProfile()
+    }, 20_000)
+    return () => clearInterval(t)
+  }, [session, status, refreshProfile])
+
+  // Celebrate the moment the account is approved.
+  useEffect(() => {
+    if (status === 'approved' && !welcomed) {
+      setWelcomed(true)
+      fireConfetti(160)
+      sfx.fanfare()
+    }
+  }, [status, welcomed])
+
   if (loading) return <FullPageSpinner />
   if (!session) return <Navigate to="/login" replace />
-  if (profile?.status === 'approved') return <Navigate to="/home" replace />
-  const rejected = profile?.status === 'rejected'
+  const rejected = status === 'rejected'
+  const approved = status === 'approved'
 
   return (
-    <div className="grid min-h-screen place-items-center bg-[#f7f9fc] px-4">
-      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-xl ring-1 ring-navy-900/5">
+    <div className="grid min-h-screen place-items-center bg-page px-4">
+      <ConfettiLayer />
+      <motion.div
+        key={status}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full max-w-md rounded-3xl bg-surface p-8 text-center shadow-xl ring-1 ring-line/5"
+      >
         <motion.div
           className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-cam-50 text-4xl"
-          animate={rejected ? {} : { rotate: [0, 10, -10, 0] }}
-          transition={{ repeat: Infinity, duration: 2.5 }}
+          animate={approved ? { scale: [1, 1.2, 1] } : rejected ? {} : { rotate: [0, 10, -10, 0] }}
+          transition={{ repeat: approved ? 0 : Infinity, duration: approved ? 0.6 : 2.5 }}
         >
-          {rejected ? '🚫' : '⏳'}
+          {approved ? '🎉' : rejected ? '🚫' : '⏳'}
         </motion.div>
-        <h1 className="mt-5 text-2xl font-extrabold">{rejected ? 'Access not approved' : 'Almost there!'}</h1>
-        <p className="mt-2 text-navy-700/70">
-          {rejected ? (
+        <h1 className="mt-5 text-2xl font-extrabold">{approved ? 'You’re in!' : rejected ? 'Access not approved' : 'Almost there!'}</h1>
+        <p className="mt-2 text-ink-soft/80" aria-live="polite">
+          {approved ? (
+            'Your account has been approved. Let’s start learning!'
+          ) : rejected ? (
             'Your request to join was not approved. Contact the course admin if you think this is a mistake.'
           ) : (
             <>
-              Hi <strong className="text-navy-900">{profile?.display_name}</strong>, your account is waiting for the admin to approve it. You’ll be able to start
-              learning as soon as that happens.
+              Hi <strong className="text-ink">{profile?.display_name}</strong>, your account is waiting for the admin to approve it. This page
+              updates by itself, so you can leave it open.
             </>
           )}
         </p>
-        {!rejected && (
-          <Button
-            className="mt-6 w-full"
-            loading={checking}
-            onClick={async () => {
-              setChecking(true)
-              await refreshProfile()
-              setChecking(false)
-            }}
-          >
-            Check again
+        {approved ? (
+          <ButtonLink to="/home" className="mt-6 w-full py-3.5 text-base">
+            Start learning →
+          </ButtonLink>
+        ) : (
+          !rejected && (
+            <Button
+              className="mt-6 w-full"
+              loading={checking}
+              onClick={async () => {
+                setChecking(true)
+                await refreshProfile()
+                setChecking(false)
+              }}
+            >
+              Check now
+            </Button>
+          )
+        )}
+        {!approved && (
+          <Button variant="ghost" className="mt-2 w-full" onClick={signOut}>
+            Log out
           </Button>
         )}
-        <Button variant="ghost" className="mt-2 w-full" onClick={signOut}>
-          Log out
-        </Button>
       </motion.div>
     </div>
   )

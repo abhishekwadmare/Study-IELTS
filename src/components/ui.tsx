@@ -6,13 +6,15 @@ export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(' ')
 }
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'light'
 const variants: Record<Variant, string> = {
   primary: 'bg-cam-500 text-white hover:bg-cam-600 shadow-sm shadow-cam-500/30',
-  secondary: 'bg-white text-navy-900 ring-1 ring-navy-900/10 hover:bg-cam-50',
-  ghost: 'text-navy-800 hover:bg-navy-900/5',
+  secondary: 'bg-surface text-ink ring-1 ring-line/10 hover:bg-cam-50',
+  ghost: 'text-ink hover:bg-line/5',
   danger: 'bg-rose-500 text-white hover:bg-rose-600',
-  success: 'bg-emerald-500 text-white hover:bg-emerald-600',
+  success: 'bg-emerald-600 text-white hover:bg-emerald-700',
+  /** Always-white button for coloured / dark hero backgrounds (both themes). */
+  light: 'bg-white text-navy-950 shadow-sm hover:bg-cam-50',
 }
 
 export function Button({
@@ -58,7 +60,7 @@ export function ButtonLink({ to, variant = 'primary', className, children }: { t
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('rounded-2xl bg-white shadow-sm ring-1 ring-navy-900/5', className)}>{children}</div>
+  return <div className={cx('rounded-2xl bg-surface shadow-sm ring-1 ring-line/5', className)}>{children}</div>
 }
 
 export function Spinner({ className }: { className?: string }) {
@@ -81,7 +83,7 @@ export function FullPageSpinner() {
 export function ProgressBar({ value, color = 'bg-cam-500', className }: { value: number; color?: string; className?: string }) {
   const pct = Math.max(0, Math.min(1, value)) * 100
   return (
-    <div className={cx('h-2 overflow-hidden rounded-full bg-navy-900/8', className)}>
+    <div className={cx('h-2 overflow-hidden rounded-full bg-line/8', className)}>
       <motion.div
         className={cx('h-full rounded-full', color)}
         initial={{ width: 0 }}
@@ -97,7 +99,7 @@ export function ProgressRing({
   size = 96,
   stroke = 10,
   color = '#1e6fd9',
-  track = 'rgba(11,37,69,0.08)',
+  track = 'color-mix(in srgb, var(--color-line) 12%, transparent)',
   children,
 }: {
   value: number
@@ -113,7 +115,7 @@ export function ProgressRing({
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} style={{ stroke: track }} strokeWidth={stroke} fill="none" />
         <motion.circle
           cx={size / 2}
           cy={size / 2}
@@ -162,7 +164,7 @@ export function Inline({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith('**') && p.endsWith('**') ? (
-          <strong key={i} className="font-semibold text-navy-900">
+          <strong key={i} className="font-semibold text-ink">
             {p.slice(2, -2)}
           </strong>
         ) : p.startsWith('*') && p.endsWith('*') && p.length > 2 ? (

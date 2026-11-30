@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { supabase } from '../lib/supabase'
 import type { Profile } from '../lib/auth'
@@ -20,6 +20,7 @@ export default function Admin() {
   const [tab, setTab] = useState<'pending' | 'approved' | 'rejected'>('pending')
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [requests, setRequests] = useState<ResetRequest[]>([])
 
   const load = useCallback(async () => {
     const [p, xp, lp, qa, sd] = await Promise.all([
@@ -64,6 +65,8 @@ export default function Admin() {
     }
     setProfiles(p.data as Profile[])
     setStats(m)
+    const rq = await supabase.from('password_reset_requests').select('id,user_id,email,created_at').eq('status', 'pending').order('created_at')
+    setRequests((rq.data as ResetRequest[]) ?? [])
   }, [])
 
   useEffect(() => {
@@ -98,7 +101,7 @@ export default function Admin() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <h1 className="text-2xl font-extrabold sm:text-3xl">Admin</h1>
-      <p className="mt-1 text-navy-700/70">Approve new learners and keep an eye on everyone’s progress.</p>
+      <p className="mt-1 text-ink-soft/80">Approve new learners and keep an eye on everyone’s progress.</p>
 
       <div className="mt-6 flex gap-2">
         {(['pending', 'approved', 'rejected'] as const).map((t) => (
@@ -107,7 +110,7 @@ export default function Admin() {
             onClick={() => setTab(t)}
             className={cx(
               'relative cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold capitalize transition',
-              tab === t ? 'text-white' : 'bg-white text-navy-700 ring-1 ring-navy-900/10 hover:bg-cam-50',
+              tab === t ? 'text-white' : 'bg-surface text-ink-soft ring-1 ring-line/10 hover:bg-cam-50',
             )}
           >
             {tab === t && <motion.span layoutId="admin-tab" className="absolute inset-0 rounded-xl bg-navy-900" />}
@@ -123,10 +126,41 @@ export default function Admin() {
 
       {error && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
 
+      {requests.length > 0 && (
+        <section className="mt-6 rounded-2xl bg-amber-50 p-5 ring-1 ring-amber-100" aria-label="Password reset requests">
+          <h2 className="flex items-center gap-2 font-extrabold">
+            🔑 Password requests <Chip className="bg-amber-100 text-amber-800">{requests.length}</Chip>
+          </h2>
+          <p className="mt-1 text-sm text-ink-soft/80">Set a new password, then tell the learner what it is. They can change it in their Profile.</p>
+          <ul className="mt-4 space-y-3">
+            {requests.map((r) => {
+              const who = profiles.find((x) => x.id === r.user_id)
+              return (
+                <li key={r.id} className="rounded-xl bg-surface p-4 ring-1 ring-line/10">
+                  <p className="font-semibold">
+                    {who?.display_name ?? r.email} <span className="font-normal text-ink-soft/80">· {r.email}</span>
+                  </p>
+                  <p className="text-xs text-ink-soft/80">Requested {new Date(r.created_at).toLocaleString()}</p>
+                  <PasswordForm
+                    userId={r.user_id}
+                    name={who?.display_name ?? r.email}
+                    onDone={load}
+                    onDismiss={async () => {
+                      await supabase.from('password_reset_requests').update({ status: 'dismissed', resolved_at: new Date().toISOString() }).eq('id', r.id)
+                      await load()
+                    }}
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {list.length === 0 && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm text-navy-700/60 md:col-span-2">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm text-ink-soft/80 md:col-span-2">
               {tab === 'pending' ? 'No one is waiting for approval. 🎉' : 'Nobody here yet.'}
             </motion.p>
           )}
@@ -151,8 +185,8 @@ export default function Admin() {
                         <span className="truncate">{p.display_name}</span>
                         {p.is_admin && <Chip className="bg-navy-900 text-white">Admin</Chip>}
                       </p>
-                      <p className="truncate text-sm text-navy-700/60">{p.email}</p>
-                      <p className="mt-0.5 text-xs text-navy-700/50">Joined {new Date(p.created_at).toLocaleDateString()}</p>
+                      <p className="truncate text-sm text-ink-soft/80">{p.email}</p>
+                      <p className="mt-0.5 text-xs text-ink-soft/80">Joined {new Date(p.created_at).toLocaleDateString()}</p>
                     </div>
                     <Chip className={STATUS_STYLE[p.status]}>{p.status}</Chip>
                   </div>
@@ -167,7 +201,7 @@ export default function Admin() {
                   )}
                   {p.status === 'approved' && (
                     <div className="mt-4 text-sm">
-                      <div className="flex justify-between text-xs text-navy-700/60">
+                      <div className="flex justify-between text-xs text-ink-soft/80">
                         <span>
                           {s?.completed.length ?? 0}/{totalLessons} lessons
                         </span>
@@ -175,12 +209,14 @@ export default function Admin() {
                       </div>
                       <ProgressBar value={(s?.completed.length ?? 0) / Math.max(totalLessons, 1)} className="mt-1.5" />
                       {s?.lastActive && (
-                        <p className="mt-2 text-xs text-navy-700/50">
+                        <p className="mt-2 text-xs text-ink-soft/80">
                           Last active {new Date(s.lastActive).toLocaleString()} {last && `· ${last.lesson.title}`}
                         </p>
                       )}
                     </div>
                   )}
+
+                  {p.status === 'approved' && <LearnerTools learner={p} onChanged={load} />}
 
                   {!p.is_admin && (
                     <div className="mt-4 flex gap-2">
@@ -206,11 +242,116 @@ export default function Admin() {
   )
 }
 
+type ResetRequest = { id: number; user_id: string; email: string; created_at: string }
+
+/** Admin types a new password for a learner. */
+function PasswordForm({ userId, name, onDone, onDismiss }: { userId: string; name: string; onDone: () => void; onDismiss?: () => void }) {
+  const [pw, setPw] = useState('')
+  const [show, setShow] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setMsg(null)
+    const { error } = await supabase.rpc('admin_set_password', { p_user: userId, p_password: pw })
+    setBusy(false)
+    if (error) return setMsg({ ok: false, text: error.message })
+    setMsg({ ok: true, text: `Done! Tell ${name} their new password: ${pw}` })
+    setPw('')
+    onDone()
+  }
+  return (
+    <form onSubmit={submit} className="mt-3">
+      <label className="block text-xs font-semibold" htmlFor={`pw-${userId}`}>
+        New password for {name}
+      </label>
+      <div className="mt-1 flex flex-wrap gap-2">
+        <input
+          id={`pw-${userId}`}
+          type={show ? 'text' : 'password'}
+          value={pw}
+          onChange={(e) => setPw(e.target.value)}
+          minLength={8}
+          required
+          autoComplete="off"
+          placeholder="At least 8 characters"
+          className="min-w-0 flex-1 rounded-lg bg-surface px-3 py-2 text-sm outline-none ring-1 ring-line/15 focus:ring-2 focus:ring-cam-400"
+        />
+        <Button type="button" size="sm" variant="ghost" onClick={() => setShow((s) => !s)} aria-pressed={show}>
+          {show ? 'Hide' : 'Show'}
+        </Button>
+        <Button type="submit" size="sm" loading={busy} disabled={pw.length < 8}>
+          Set password
+        </Button>
+        {onDismiss && (
+          <Button type="button" size="sm" variant="secondary" onClick={onDismiss}>
+            Dismiss
+          </Button>
+        )}
+      </div>
+      {msg && <p className={cx('mt-2 rounded-lg px-3 py-2 text-xs', msg.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-700')}>{msg.text}</p>}
+    </form>
+  )
+}
+
+/** Per-learner extras: reset password and read their saved notes. */
+function LearnerTools({ learner, onChanged }: { learner: Profile; onChanged: () => void }) {
+  const [open, setOpen] = useState<'password' | 'notes' | null>(null)
+  const [notes, setNotes] = useState<{ note_id: string; body: string; updated_at: string }[] | null>(null)
+  const toggle = async (which: 'password' | 'notes') => {
+    setOpen(open === which ? null : which)
+    if (which === 'notes' && notes === null) {
+      const { data } = await supabase
+        .from('notes')
+        .select('note_id,body,updated_at')
+        .eq('user_id', learner.id)
+        .neq('body', '')
+        .order('updated_at', { ascending: false })
+      setNotes(data ?? [])
+    }
+  }
+  return (
+    <div className="mt-3 border-t border-line/5 pt-3">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="ghost" onClick={() => toggle('password')} aria-expanded={open === 'password'}>
+          🔑 Reset password
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => toggle('notes')} aria-expanded={open === 'notes'}>
+          📝 Notes
+        </Button>
+      </div>
+      {open === 'password' && <PasswordForm userId={learner.id} name={learner.display_name} onDone={onChanged} />}
+      {open === 'notes' && (
+        <div className="mt-2 max-h-72 space-y-2 overflow-y-auto">
+          {notes === null ? (
+            <Spinner className="h-5 w-5 text-cam-500" />
+          ) : notes.length === 0 ? (
+            <p className="text-xs text-ink-soft/80">No notes yet.</p>
+          ) : (
+            notes.map((n) => {
+              const loc = lessonLocation(n.note_id.split('#')[0])
+              return (
+                <div key={n.note_id} className="rounded-lg bg-line/[0.03] p-3 text-sm">
+                  <p className="text-xs font-semibold text-ink-soft/80">
+                    {loc ? `${loc.course.title} · ${loc.lesson.title}` : n.note_id} · {new Date(n.updated_at).toLocaleDateString()}
+                  </p>
+                  <p className="mt-1 whitespace-pre-wrap">{n.body}</p>
+                </div>
+              )
+            })
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-navy-900/[0.03] px-2 py-2">
+    <div className="rounded-xl bg-line/[0.03] px-2 py-2">
       <p className="text-sm font-bold">{value}</p>
-      <p className="text-[10px] uppercase tracking-wide text-navy-700/50">{label}</p>
+      <p className="text-[10px] uppercase tracking-wide text-ink-soft/80">{label}</p>
     </div>
   )
 }
