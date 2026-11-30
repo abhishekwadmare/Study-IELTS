@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
-/* IELTS Hub design tokens — Cambridge navy/blue on white, one accent per skill. */
+/* Study IELTS design tokens: Cambridge navy/blue on white, one accent per skill.
+   Semantic tokens (ink, surface, page, line) flip in dark mode; navy-* stay dark
+   because they are used for hero backgrounds and solid buttons. */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -25,6 +27,47 @@
   --color-speaking-soft: #f1ebff;
 
   --color-gold: #f5b72e;
+
+  /* Semantic */
+  --color-ink: #0b2545; /* main text */
+  --color-ink-soft: #1d4477; /* secondary text (use with /80 or stronger) */
+  --color-surface: #ffffff; /* cards */
+  --color-page: #f7f9fc; /* page background */
+  --color-line: #0b2545; /* borders, rings, subtle fills (always with opacity) */
+}
+
+/* Dark mode: toggled in Profile, stored per device, class set on <html>. */
+.dark {
+  color-scheme: dark;
+  --color-ink: #e6edf7;
+  --color-ink-soft: #b9c7dc;
+  --color-surface: #13223a;
+  --color-page: #0a1628;
+  --color-line: #c9d6ea;
+
+  --color-cam-50: #142a4c;
+  --color-cam-100: #1d3a66;
+  --color-listening-soft: #0f3b3d;
+  --color-reading-soft: #172b5c;
+  --color-writing-soft: #4b231d;
+  --color-speaking-soft: #2e2156;
+
+  --color-emerald-50: #0f2f25;
+  --color-emerald-100: #134233;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-rose-50: #3a1620;
+  --color-rose-100: #4c1d2a;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+  --color-amber-50: #33270d;
+  --color-amber-100: #47360f;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-orange-50: #3a220d;
+  --color-orange-100: #4a2c10;
+  --color-orange-600: #fdba74;
 }
 
 html {
@@ -33,8 +76,8 @@ html {
 
 body {
   margin: 0;
-  background: #f7f9fc;
-  color: var(--color-navy-900);
+  background: var(--color-page);
+  color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
@@ -42,4 +85,10 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-cam-400);
+  outline-offset: 2px;
 }

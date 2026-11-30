@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useProgress } from '../lib/progress'
 import { Button } from './ui'
+import { sfx } from '../lib/sounds'
 
 // --- Confetti -------------------------------------------------------------
 const COLORS = ['#1e6fd9', '#0fa3a3', '#f0624d', '#8b5cf6', '#f5b72e', '#22c55e']
@@ -66,7 +67,10 @@ export function Celebrations() {
   }, [toastKey, dismiss])
 
   useEffect(() => {
-    if (levelUp) fireConfetti(140)
+    if (levelUp) {
+      fireConfetti(140)
+      sfx.fanfare()
+    }
   }, [levelUp])
 
   return (
@@ -82,7 +86,7 @@ export function Celebrations() {
                 exit={{ opacity: 0, y: -10, scale: 0.9 }}
                 className="flex items-center gap-2 rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white shadow-xl"
               >
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-xs text-navy-900">⚡</span>+{t.amount} XP
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-xs text-navy-950">⚡</span>+{t.amount} XP
                 <span className="font-normal text-white/70">· {t.label}</span>
               </motion.div>
             ) : null,
@@ -102,17 +106,17 @@ export function Celebrations() {
               initial={{ scale: 0.6, rotate: -6, opacity: 0 }}
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-              className="w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-2xl"
+              className="w-full max-w-sm rounded-3xl bg-surface p-8 text-center shadow-2xl"
             >
               <motion.div
                 animate={{ rotate: [0, -10, 10, -6, 0], scale: [1, 1.15, 1] }}
                 transition={{ duration: 1, delay: 0.2 }}
-                className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-gold to-orange-400 text-4xl font-extrabold text-white shadow-lg shadow-gold/40"
+                className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-gold to-orange-400 text-4xl font-extrabold text-navy-950 shadow-lg shadow-gold/40"
               >
                 {levelUp.level}
               </motion.div>
               <h2 className="mt-5 text-2xl font-extrabold">Level up!</h2>
-              <p className="mt-1 text-navy-700/80">
+              <p className="mt-1 text-ink-soft/80">
                 You are now a <strong className="text-cam-500">{levelUp.title}</strong>. Keep it going!
               </p>
               <Button className="mt-6 w-full" size="lg" onClick={() => dismiss(levelUp.id)}>

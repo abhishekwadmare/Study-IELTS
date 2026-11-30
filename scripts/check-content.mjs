@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 import { readFileSync } from 'node:fs'
 
 const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' })
-const { COURSES } = await server.ssrLoadModule('/src/content/courses.ts')
+const { FULL_COURSES: COURSES } = await server.ssrLoadModule('/src/content/full.ts')
 const { FIGURES } = await server.ssrLoadModule('/src/content/figures/index.tsx')
 await server.close()
 

@@ -72,6 +72,11 @@ export type Unit = {
   lessons: Lesson[]
 }
 
+/** Lightweight outline used for navigation (generated into outline.json; no lesson blocks). */
+export type LessonMeta = Omit<Lesson, 'blocks'> & { quizIds: string[]; passages: number }
+export type UnitMeta = Omit<Unit, 'lessons'> & { lessons: LessonMeta[] }
+export type CourseMeta = Omit<Course, 'units'> & { units: UnitMeta[] }
+
 export type Course = {
   id: Skill
   title: string

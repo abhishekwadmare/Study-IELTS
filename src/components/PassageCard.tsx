@@ -23,7 +23,7 @@ function SkimTimer({ words }: { words: number }) {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl bg-cam-50 px-4 py-3 text-sm ring-1 ring-cam-100">
       <span className="font-semibold">⏱ Skim challenge</span>
-      <span className="text-navy-700/70">Target: {target}s for {words} words</span>
+      <span className="text-ink-soft/80">Target: {target}s for {words} words</span>
       {start !== null && (
         <motion.span key={elapsed} initial={{ scale: 1.15 }} animate={{ scale: 1 }} className={cx('font-mono text-base font-bold tabular-nums', over ? 'text-rose-600' : 'text-emerald-600')}>
           {elapsed}s
@@ -59,12 +59,12 @@ function SkimTimer({ words }: { words: number }) {
 export function PassageCard({ passage, compact = false }: { passage: Passage; compact?: boolean }) {
   const words = useMemo(() => wordCount(passage), [passage])
   return (
-    <article className={cx('rounded-2xl bg-white ring-1 ring-navy-900/10', compact ? 'p-4' : 'my-6 p-5 shadow-sm sm:p-7')}>
+    <article className={cx('rounded-2xl bg-surface ring-1 ring-line/10', compact ? 'p-4' : 'my-6 p-5 shadow-sm sm:p-7')}>
       {!compact && passage.skimTimer && <SkimTimer words={words} />}
       <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-reading">Reading passage · {words} words</p>
       <h3 className="mt-1 text-xl font-extrabold leading-tight sm:text-2xl">{passage.title}</h3>
-      {passage.subtitle && <p className="mt-1 italic text-navy-700/70">{passage.subtitle}</p>}
-      <div className="mt-4 space-y-3.5 font-[Georgia,serif] text-[15.5px] leading-[1.75] text-navy-900">
+      {passage.subtitle && <p className="mt-1 italic text-ink-soft/80">{passage.subtitle}</p>}
+      <div className="mt-4 space-y-3.5 font-[Georgia,serif] text-[15.5px] leading-[1.75] text-ink">
         {passage.paragraphs.map((p, i) => (
           <p key={i} className={cx(p.label && 'relative pl-9')}>
             {p.label && (
@@ -75,7 +75,7 @@ export function PassageCard({ passage, compact = false }: { passage: Passage; co
         ))}
       </div>
       {passage.footnotes && (
-        <ol className="mt-5 space-y-1 border-t border-navy-900/10 pt-3 text-xs text-navy-700/70">
+        <ol className="mt-5 space-y-1 border-t border-line/10 pt-3 text-xs text-ink-soft/80">
           {passage.footnotes.map((f, i) => (
             <li key={i}>
               <sup>{i + 1}</sup> {f}

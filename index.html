@@ -12,6 +12,12 @@
       rel="stylesheet"
     />
     <title>Study IELTS</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a light flash in dark mode.
+      try {
+        if (JSON.parse(localStorage.getItem('study-ielts-prefs') || '{}').theme === 'dark') document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
