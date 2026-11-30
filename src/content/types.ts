@@ -1,0 +1,71 @@
+// Content model for courses, lessons and quizzes.
+// Inline text supports **bold**, *italic* and `{{blank}}` placeholders (gap questions only).
+
+export type Skill = 'listening' | 'reading' | 'writing' | 'speaking' | 'tests'
+
+export type Block =
+  | { type: 'text'; md: string }
+  | { type: 'heading'; text: string }
+  | { type: 'tip'; kind: 'test' | 'study' | 'note'; md: string }
+  | { type: 'list'; items: string[]; ordered?: boolean }
+  | { type: 'keypoints'; title?: string; items: string[] }
+  | { type: 'table'; head: string[]; rows: string[][]; caption?: string }
+  | { type: 'audio'; track: number; title?: string }
+  | { type: 'video'; video: number; title?: string }
+  | { type: 'quiz'; quiz: Quiz }
+  | { type: 'transcript'; track: number; md: string }
+  | { type: 'reflect'; prompt: string; model?: string }
+  /** A hand-drawn diagram from src/content/figures (maps, plans, machines). */
+  | { type: 'figure'; name: string; caption?: string }
+
+export type Question =
+  /** Pick one option (also used for True/False/Not Given etc.). `answer` is the option index. */
+  | { kind: 'choice'; id: string; prompt: string; options: string[]; answer: number; explain?: string }
+  /** Pick several options. `answer` lists the correct option indexes. */
+  | { kind: 'multi'; id: string; prompt: string; options: string[]; answer: number[]; explain?: string }
+  /**
+   * Type the missing word(s). `prompt` contains one `{{blank}}`.
+   * `accept` lists every accepted answer (case/space/hyphen-insensitive).
+   */
+  | { kind: 'gap'; id: string; prompt: string; accept: string[]; explain?: string }
+  /** Choose a letter/option from a shared list for one item (e.g. matching A–F). */
+  | { kind: 'match'; id: string; prompt: string; options: string[]; answer: number; explain?: string }
+
+export type Quiz = {
+  id: string
+  title: string
+  instructions?: string
+  /** Audio track to play with this quiz. */
+  track?: number
+  /** Box of options shown once above "match" questions, e.g. ["A shopping for food", ...]. */
+  optionBox?: { title?: string; items: string[] }
+  questions: Question[]
+}
+
+export type Lesson = {
+  id: string
+  title: string
+  minutes: number
+  blocks: Block[]
+}
+
+export type Unit = {
+  id: string
+  number: number
+  title: string
+  summary: string
+  /** Skills practised, shown as chips on the course page. */
+  skills: string[]
+  lessons: Lesson[]
+}
+
+export type Course = {
+  id: Skill
+  title: string
+  tagline: string
+  description: string
+  emoji: string
+  available: boolean
+  units: Unit[]
+  outcomes: string[]
+}
