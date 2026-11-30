@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* IELTS Hub design tokens — Cambridge navy/blue on white, one accent per skill. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #061a33;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #13315c;
+  --color-navy-700: #1d4477;
+  --color-cam-500: #1e6fd9; /* Cambridge blue */
+  --color-cam-400: #4b8ef0;
+  --color-cam-100: #e4efff;
+  --color-cam-50: #f3f8ff;
+
+  --color-listening: #0fa3a3;
+  --color-listening-soft: #e0f6f5;
+  --color-reading: #2f6fed;
+  --color-reading-soft: #e6eeff;
+  --color-writing: #f0624d;
+  --color-writing-soft: #ffebe7;
+  --color-speaking: #8b5cf6;
+  --color-speaking-soft: #f1ebff;
+
+  --color-gold: #f5b72e;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: #f7f9fc;
+  color: var(--color-navy-900);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}

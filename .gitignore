@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Book material stays on the local machine only (never committed):
+#   book/   the PDF          media/  original audio/video
+#   source/ page scans, OCR text and web-compressed media used to author lessons
+/book/
+/media/
+/source/
+
+# Local settings & secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+
+# TypeScript build cache
+*.tsbuildinfo

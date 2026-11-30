@@ -1,0 +1,83 @@
+{
+ "title": "The Official Cambridge Guide to IELTS",
+ "authors": [
+  "Pauline Cullen",
+  "Amanda French",
+  "Vanessa Jakeman"
+ ],
+ "publisher": "Cambridge University Press",
+ "pdf": "book/official-cambridge-guide-to-ielts.pdf",
+ "page_count": 398,
+ "page_image": "pages/page-{NNN}.webp",
+ "page_text": "text/page-{NNN}.txt",
+ "note": "All page numbers in data/*.json are PDF page numbers (1-398), not the printed page numbers.",
+ "listening_units": [
+  {
+   "unit": 1,
+   "title": "Getting ready to listen"
+  },
+  {
+   "unit": 2,
+   "title": "Following a conversation"
+  },
+  {
+   "unit": 3,
+   "title": "Recognising paraphrase"
+  },
+  {
+   "unit": 4,
+   "title": "Places and directions"
+  },
+  {
+   "unit": 5,
+   "title": "Listening for actions and processes"
+  },
+  {
+   "unit": 6,
+   "title": "Attitude and opinion"
+  },
+  {
+   "unit": 7,
+   "title": "Following a lecture or talk"
+  },
+  {
+   "unit": 8,
+   "title": "Contrasting ideas"
+  }
+ ],
+ "practice_tests": [
+  {
+   "test": 1,
+   "listening_start_page": 155
+  },
+  {
+   "test": 2,
+   "listening_start_page": 174
+  },
+  {
+   "test": 3,
+   "listening_start_page": 191
+  },
+  {
+   "test": 4,
+   "listening_start_page": 208
+  },
+  {
+   "test": 5,
+   "listening_start_page": 227
+  },
+  {
+   "test": 6,
+   "listening_start_page": 247
+  },
+  {
+   "test": 7,
+   "listening_start_page": 263
+  },
+  {
+   "test": 8,
+   "listening_start_page": 297
+  }
+ ],
+ "recording_scripts_start_page": 330
+}
