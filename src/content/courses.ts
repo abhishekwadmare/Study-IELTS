@@ -1,8 +1,13 @@
 import type { Course, Lesson, Unit } from './types'
 import { listeningUnits } from './listening'
+import { readingUnits } from './reading'
 
 const stub = (prefix: string, titles: string[]): Unit[] =>
   titles.map((title, i) => ({ id: `${prefix}-${i + 1}`, number: i + 1, title, summary: '', skills: [], lessons: [] }))
+
+/** Written units, followed by "coming soon" placeholders for the rest. */
+const withStubs = (prefix: string, written: Unit[], titles: string[]): Unit[] =>
+  stub(prefix, titles).map((s) => written.find((u) => u.number === s.number) ?? s)
 
 export const COURSES: Course[] = [
   {
@@ -26,10 +31,11 @@ export const COURSES: Course[] = [
     id: 'reading',
     title: 'IELTS Reading',
     tagline: 'Read smarter, not slower',
-    description: 'Skimming, scanning, matching headings, True/False/Not Given and General Training texts.',
+    description:
+      'Eight units that take you from skimming at exam speed to True/False/Not Given, matching headings, multiple choice and General Training texts, with a passage reader you can keep open while you answer.',
     emoji: '📖',
-    available: false,
-    units: stub('reading', [
+    available: true,
+    units: withStubs('reading', readingUnits, [
       'Reading strategies',
       'Descriptive passages',
       'Understanding the main ideas',
@@ -39,7 +45,13 @@ export const COURSES: Course[] = [
       'Opinions and attitudes',
       'General Training Reading',
     ]),
-    outcomes: [],
+    outcomes: [
+      'Skim 100 words in 30 seconds and find information fast',
+      'Use headings, footnotes and context to understand new words',
+      'Answer True/False/Not Given and Yes/No/Not Given with confidence',
+      'Match headings, information and features to paragraphs',
+      'Handle General Training and work-related texts',
+    ],
   },
   {
     id: 'writing',

@@ -15,6 +15,8 @@ export type Block =
   | { type: 'quiz'; quiz: Quiz }
   | { type: 'transcript'; track: number; md: string }
   | { type: 'reflect'; prompt: string; model?: string }
+  /** A reading passage. Lessons with passages get a floating "Passage" button that opens it in a side panel. */
+  | { type: 'passage'; passage: Passage }
   /** A hand-drawn diagram from src/content/figures (maps, plans, machines). */
   | { type: 'figure'; name: string; caption?: string }
 
@@ -30,6 +32,17 @@ export type Question =
   | { kind: 'gap'; id: string; prompt: string; accept: string[]; explain?: string }
   /** Choose a letter/option from a shared list for one item (e.g. matching A–F). */
   | { kind: 'match'; id: string; prompt: string; options: string[]; answer: number; explain?: string }
+
+export type Passage = {
+  id: string
+  title: string
+  subtitle?: string
+  /** Paragraphs, optionally lettered (A, B, C…). Inline **bold** / *italic* allowed. */
+  paragraphs: { label?: string; text: string }[]
+  footnotes?: string[]
+  /** Show a skim-reading timer (target: 30 seconds per 100 words). */
+  skimTimer?: boolean
+}
 
 export type Quiz = {
   id: string
