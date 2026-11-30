@@ -116,22 +116,31 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [])
   const dismiss = useCallback((id: number) => setCelebrations((cs) => cs.filter((c) => c.id !== id)), [])
 
+  // A ref mirror of xpEvents so back-to-back awards (quiz XP, then perfect bonus)
+  // each see the latest list instead of a stale render's copy.
+  const xpRef = useRef(xpEvents)
+  useEffect(() => {
+    xpRef.current = xpEvents
+  }, [xpEvents])
+
   // Award XP once per (source, ref). Returns true if newly awarded.
   const award = useCallback(
     async (source: string, ref: string, amount: number, label: string) => {
       if (!userId || amount <= 0) return false
-      if (xpEvents.some((e) => e.source === source && e.ref === ref)) return false
+      if (xpRef.current.some((e) => e.source === source && e.ref === ref)) return false
       const { error } = await supabase.from('xp_events').insert({ user_id: userId, source, ref, amount })
       if (error) return false
-      const before = levelFor(xpEvents.reduce((s, e) => s + e.amount, 0)).level
-      const next = [...xpEvents, { source, ref, amount, created_at: new Date().toISOString() }]
+      const prev = xpRef.current
+      const before = levelFor(prev.reduce((s, e) => s + e.amount, 0)).level
+      const next = [...prev, { source, ref, amount, created_at: new Date().toISOString() }]
+      xpRef.current = next
       setXpEvents(next)
       push({ kind: 'xp', amount, label })
       const after = levelFor(next.reduce((s, e) => s + e.amount, 0))
       if (after.level > before) push({ kind: 'level', level: after.level, title: after.title })
       return true
     },
-    [userId, xpEvents, push],
+    [userId, push],
   )
 
   const startLesson = useCallback(
