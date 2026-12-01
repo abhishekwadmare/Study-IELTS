@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { setPref, usePrefs } from '../lib/prefs'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useAuth } from '../lib/auth'
 import { useProgress } from '../lib/progress'
 import { cx } from '../components/ui'
@@ -132,17 +132,11 @@ export function AppLayout() {
       </header>
 
       <main className="pb-24 lg:ml-64 lg:pb-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        {/* A plain CSS fade-in per page. (The previous exit animation could get stuck
+            half-way, leaving the new page invisible until a refresh.) */}
+        <div key={location.pathname} className="page-in">
+          <Outlet />
+        </div>
       </main>
 
       {/* Mobile bottom nav */}

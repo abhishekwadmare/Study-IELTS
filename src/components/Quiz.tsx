@@ -126,7 +126,7 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
       </ol>
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line/5 bg-line/[0.02] px-5 py-4">
-        <AnimatePresence mode="wait">
+        <>
           {checked ? (
             <motion.div key="score" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3">
               <motion.span
@@ -152,7 +152,7 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
               {answered}/{max} answered
             </motion.p>
           )}
-        </AnimatePresence>
+        </>
         {checked ? (
           score < max && (
             <Button variant="secondary" onClick={retry} disabled={saving}>
