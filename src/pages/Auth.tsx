@@ -177,7 +177,7 @@ export function Signup() {
   return (
     <Shell title="Create your account" subtitle="Your account is activated once the course admin approves it.">
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Your name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rihanna" />
+        <Field label="Your name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Yana" />
         <Field label="Email (Gmail is fine)" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field
           label="Password"

@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { Suspense, useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { MotionConfig } from 'motion/react'
 import { AuthProvider, useAuth } from './lib/auth'
@@ -7,22 +7,37 @@ import { supabaseConfigured } from './lib/supabase'
 import { FullPageSpinner } from './components/ui'
 import { AppLayout } from './layouts/AppLayout'
 import Dashboard from './pages/Dashboard'
+import { lazyPage } from './lib/chunks'
+import { ErrorBoundary } from './components/ErrorBoundary'
 
 // Pages that aren't needed on first load are downloaded on demand.
-const Landing = lazy(() => import('./pages/Landing'))
-const Login = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Login })))
-const Signup = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Signup })))
-const Forgot = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Forgot })))
-const ResetPassword = lazy(() => import('./pages/Auth').then((m) => ({ default: m.ResetPassword })))
-const Pending = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Pending })))
-const Catalogue = lazy(() => import('./pages/Courses').then((m) => ({ default: m.Catalogue })))
-const CoursePage = lazy(() => import('./pages/Courses').then((m) => ({ default: m.CoursePage })))
-const LessonPage = lazy(() => import('./pages/Lesson'))
-const Admin = lazy(() => import('./pages/Admin'))
-const ProfilePage = lazy(() => import('./pages/Profile'))
+const Landing = lazyPage(() => import('./pages/Landing'))
+const Login = lazyPage(() => import('./pages/Auth').then((m) => ({ default: m.Login })))
+const Signup = lazyPage(() => import('./pages/Auth').then((m) => ({ default: m.Signup })))
+const Forgot = lazyPage(() => import('./pages/Auth').then((m) => ({ default: m.Forgot })))
+const ResetPassword = lazyPage(() => import('./pages/Auth').then((m) => ({ default: m.ResetPassword })))
+const Pending = lazyPage(() => import('./pages/Auth').then((m) => ({ default: m.Pending })))
+const Catalogue = lazyPage(() => import('./pages/Courses').then((m) => ({ default: m.Catalogue })))
+const CoursePage = lazyPage(() => import('./pages/Courses').then((m) => ({ default: m.CoursePage })))
+const LessonPage = lazyPage(() => import('./pages/Lesson'))
+const Admin = lazyPage(() => import('./pages/Admin'))
+const ProfilePage = lazyPage(() => import('./pages/Profile'))
+
+/** Once a learner is in, fetch the other pages in the background so taps are instant
+ *  and a later deploy can't leave them with a missing page file. */
+function usePreloadPages(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return
+    const t = setTimeout(() => {
+      for (const page of [Catalogue, CoursePage, LessonPage, ProfilePage, Admin]) void page.preload()
+    }, 1500)
+    return () => clearTimeout(t)
+  }, [enabled])
+}
 
 function RequireApproved({ children }: { children: ReactNode }) {
   const { loading, session, profile } = useAuth()
+  usePreloadPages(profile?.status === 'approved')
   if (loading) return <FullPageSpinner />
   if (!session) return <Navigate to="/login" replace />
   if (!profile) return <FullPageSpinner />
@@ -57,6 +72,7 @@ function SetupNeeded() {
 export default function App() {
   if (!supabaseConfigured) return <SetupNeeded />
   return (
+    <ErrorBoundary>
     <MotionConfig reducedMotion="user">
       <AuthProvider>
         <ProgressProvider>
@@ -94,6 +110,13 @@ export default function App() {
                 {import.meta.env.DEV && <Route path="/dev/home" element={<Dashboard />} />}
                 {import.meta.env.DEV && <Route path="/dev/courses/:courseId" element={<CoursePage />} />}
                 {import.meta.env.DEV && <Route path="/dev/profile" element={<ProfilePage />} />}
+                {import.meta.env.DEV && (
+                  <Route path="/dev/app" element={<AppLayout />}>
+                    <Route path="home" element={<Dashboard />} />
+                    <Route path="courses" element={<Catalogue />} />
+                    <Route path="profile" element={<ProfilePage />} />
+                  </Route>
+                )}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>
@@ -101,5 +124,6 @@ export default function App() {
         </ProgressProvider>
       </AuthProvider>
     </MotionConfig>
+    </ErrorBoundary>
   )
 }
