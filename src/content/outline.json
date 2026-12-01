@@ -1013,34 +1013,186 @@
     "id": "writing-5",
     "number": 5,
     "title": "General Training Task 1: A letter",
-    "summary": "",
-    "skills": [],
+    "summary": "Choose the right style, plan a letter around the three bullet points, and check grammar, spelling and punctuation.",
+    "skills": [
+     "Letter styles",
+     "Planning a letter",
+     "Task Achievement",
+     "Checking and correcting"
+    ],
     "module": "general",
-    "lessons": []
+    "lessons": [
+     {
+      "id": "w5-1",
+      "title": "Understanding the task",
+      "minutes": 15,
+      "quizIds": [
+       "w5-1.1",
+       "w5-1.1b",
+       "w5-1.2",
+       "w5-1.4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w5-2",
+      "title": "Improving your score",
+      "minutes": 30,
+      "quizIds": [
+       "w5-2.2",
+       "w5-2.5",
+       "w5-2.7"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w5-3",
+      "title": "Checking and correcting",
+      "minutes": 15,
+      "quizIds": [
+       "w5-3.1",
+       "w5-3.2",
+       "w5-3.3",
+       "w5-3.4"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-6",
     "number": 6,
     "title": "Task 2: Getting ready to write",
-    "summary": "",
-    "skills": [],
-    "lessons": []
+    "summary": "Understand Task 2 questions, plan a balanced answer with relevant ideas, and write an introduction in your own words.",
+    "skills": [
+     "Understanding the task",
+     "Planning and organising",
+     "Task Response",
+     "Writing an introduction"
+    ],
+    "lessons": [
+     {
+      "id": "w6-1",
+      "title": "Understanding the task",
+      "minutes": 12,
+      "quizIds": [
+       "w6-1.1",
+       "w6-1.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w6-2",
+      "title": "Planning and organising your ideas",
+      "minutes": 20,
+      "quizIds": [
+       "w6-2.4",
+       "w6-2.7"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w6-3",
+      "title": "Getting started: writing an introduction",
+      "minutes": 50,
+      "quizIds": [
+       "w6-3.1",
+       "w6-3.3"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-7",
     "number": 7,
     "title": "Task 2: Expressing your ideas clearly",
-    "summary": "",
-    "skills": [],
-    "lessons": []
+    "summary": "Link ideas with the right connectors, avoid repetition, write in a formal style, express your view and conclude.",
+    "skills": [
+     "Cohesion: linking ideas",
+     "Avoiding repetition",
+     "Formal style and word choice",
+     "Expressing a personal view",
+     "Conclusions"
+    ],
+    "lessons": [
+     {
+      "id": "w7-1",
+      "title": "Linking ideas: cohesion",
+      "minutes": 15,
+      "quizIds": [
+       "w7-1.1",
+       "w7-1.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w7-2",
+      "title": "Avoiding repetition and choosing the right words",
+      "minutes": 18,
+      "quizIds": [
+       "w7-2.1",
+       "w7-2.2",
+       "w7-2.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w7-3",
+      "title": "Expressing a personal view and concluding",
+      "minutes": 55,
+      "quizIds": [
+       "w7-3.1",
+       "w7-3.3",
+       "w7-3.4"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-8",
     "number": 8,
     "title": "Task 2: Checking and correcting",
-    "summary": "",
-    "skills": [],
-    "lessons": []
+    "summary": "Check your ideas against your plan, fix spelling, grammar and punctuation, and judge your own band level.",
+    "skills": [
+     "Developing ideas clearly",
+     "Grammatical accuracy",
+     "Spelling and punctuation",
+     "Assessing your level"
+    ],
+    "lessons": [
+     {
+      "id": "w8-1",
+      "title": "Developing your ideas clearly",
+      "minutes": 20,
+      "quizIds": [
+       "w8-1.2a",
+       "w8-1.2b"
+      ],
+      "passages": 1
+     },
+     {
+      "id": "w8-2",
+      "title": "Grammatical accuracy, spelling and punctuation",
+      "minutes": 20,
+      "quizIds": [
+       "w8-2.1",
+       "w8-2.2",
+       "w8-2.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w8-3",
+      "title": "Assessing your language",
+      "minutes": 50,
+      "quizIds": [
+       "w8-3.2"
+      ],
+      "passages": 1
+     }
+    ]
    }
   ]
  },
