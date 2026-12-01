@@ -387,7 +387,7 @@
   "id": "reading",
   "title": "IELTS Reading",
   "tagline": "Read smarter, not slower",
-  "description": "Eight units that take you from skimming at exam speed to True/False/Not Given, matching headings, multiple choice and General Training texts, with a passage reader you can keep open while you answer.",
+  "description": "From skimming at exam speed to True/False/Not Given, matching headings and multiple choice, with a passage reader you can keep open while you answer. General Training learners also get a unit on GT texts.",
   "emoji": "📖",
   "available": true,
   "outcomes": [
@@ -395,7 +395,7 @@
    "Use headings, footnotes and context to understand new words",
    "Answer True/False/Not Given and Yes/No/Not Given with confidence",
    "Match headings, information and features to paragraphs",
-   "Handle General Training and work-related texts"
+   "Practise every Reading question type in the real test"
   ],
   "units": [
    {
@@ -740,6 +740,7 @@
     "id": "reading-8",
     "number": 8,
     "title": "General Training Reading",
+    "module": "general",
     "summary": "The three General Training sections: everyday texts, multiple short texts, work-related texts and one long passage.",
     "skills": [
      "The GT Reading paper",
@@ -813,6 +814,7 @@
     "title": "Task 1: Describing a chart, table or graph",
     "summary": "",
     "skills": [],
+    "module": "academic",
     "lessons": []
    },
    {
@@ -821,6 +823,7 @@
     "title": "Task 1: Comparing and contrasting",
     "summary": "",
     "skills": [],
+    "module": "academic",
     "lessons": []
    },
    {
@@ -829,6 +832,7 @@
     "title": "Task 1: Describing diagrams",
     "summary": "",
     "skills": [],
+    "module": "academic",
     "lessons": []
    },
    {
@@ -837,6 +841,7 @@
     "title": "Task 1: Describing maps",
     "summary": "",
     "skills": [],
+    "module": "academic",
     "lessons": []
    },
    {
@@ -845,6 +850,7 @@
     "title": "General Training Task 1: A letter",
     "summary": "",
     "skills": [],
+    "module": "general",
     "lessons": []
    },
    {

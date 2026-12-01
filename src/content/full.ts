@@ -1,14 +1,18 @@
 // Full course content (with lesson blocks). Imported only by build scripts and on-demand loaders;
 // the app itself navigates with the small generated outline (see courses.ts).
-import type { Course, Unit } from './types'
+import type { Course, Module, Unit } from './types'
 import { listeningUnits } from './listening'
 import { readingUnits } from './reading'
 
-const stub = (prefix: string, titles: string[]): Unit[] =>
-  titles.map((title, i) => ({ id: `${prefix}-${i + 1}`, number: i + 1, title, summary: '', skills: [], lessons: [] }))
+type StubTitle = string | [string, Module]
+const stub = (prefix: string, titles: StubTitle[]): Unit[] =>
+  titles.map((entry, i) => {
+    const [title, module] = typeof entry === 'string' ? [entry, undefined] : entry
+    return { id: `${prefix}-${i + 1}`, number: i + 1, title, summary: '', skills: [], lessons: [], ...(module ? { module } : {}) }
+  })
 
 /** Written units, followed by "coming soon" placeholders for the rest. */
-const withStubs = (prefix: string, written: Unit[], titles: string[]): Unit[] =>
+const withStubs = (prefix: string, written: Unit[], titles: StubTitle[]): Unit[] =>
   stub(prefix, titles).map((s) => written.find((u) => u.number === s.number) ?? s)
 
 export const FULL_COURSES: Course[] = [
@@ -34,7 +38,7 @@ export const FULL_COURSES: Course[] = [
     title: 'IELTS Reading',
     tagline: 'Read smarter, not slower',
     description:
-      'Eight units that take you from skimming at exam speed to True/False/Not Given, matching headings, multiple choice and General Training texts, with a passage reader you can keep open while you answer.',
+      'From skimming at exam speed to True/False/Not Given, matching headings and multiple choice, with a passage reader you can keep open while you answer. General Training learners also get a unit on GT texts.',
     emoji: '📖',
     available: true,
     units: withStubs('reading', readingUnits, [
@@ -45,14 +49,14 @@ export const FULL_COURSES: Course[] = [
       'Discursive passages',
       'Multiple-choice questions',
       'Opinions and attitudes',
-      'General Training Reading',
+      ['General Training Reading', 'general'],
     ]),
     outcomes: [
       'Skim 100 words in 30 seconds and find information fast',
       'Use headings, footnotes and context to understand new words',
       'Answer True/False/Not Given and Yes/No/Not Given with confidence',
       'Match headings, information and features to paragraphs',
-      'Handle General Training and work-related texts',
+      'Practise every Reading question type in the real test',
     ],
   },
   {
@@ -63,11 +67,11 @@ export const FULL_COURSES: Course[] = [
     emoji: '✍️',
     available: false,
     units: stub('writing', [
-      'Task 1: Describing a chart, table or graph',
-      'Task 1: Comparing and contrasting',
-      'Task 1: Describing diagrams',
-      'Task 1: Describing maps',
-      'General Training Task 1: A letter',
+      ['Task 1: Describing a chart, table or graph', 'academic'],
+      ['Task 1: Comparing and contrasting', 'academic'],
+      ['Task 1: Describing diagrams', 'academic'],
+      ['Task 1: Describing maps', 'academic'],
+      ['General Training Task 1: A letter', 'general'],
       'Task 2: Getting ready to write',
       'Task 2: Expressing your ideas clearly',
       'Task 2: Checking and correcting',

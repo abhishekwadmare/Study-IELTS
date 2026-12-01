@@ -1,6 +1,6 @@
 // Navigation data comes from the small generated outline; full lesson content (text, quizzes,
 // passages) is loaded on demand per course, so it is not part of the first download.
-import type { Block, CourseMeta, LessonMeta, UnitMeta } from './types'
+import type { Block, CourseMeta, LessonMeta, Module, UnitMeta } from './types'
 import outline from './outline.json'
 import { importWithReload } from '../lib/chunks'
 
@@ -12,10 +12,25 @@ export function getCourse(id: string | undefined) {
 
 export type LessonRef = { course: CourseMeta; unit: UnitMeta; lesson: LessonMeta; index: number; flat: LessonMeta[] }
 
-export function findLesson(courseId: string | undefined, lessonId: string | undefined): LessonRef | null {
+/** Units a learner preparing for `module` should see (shared units + their module's units). */
+export function unitsFor(course: CourseMeta, module?: Module) {
+  return module ? course.units.filter((u) => !u.module || u.module === module) : course.units
+}
+
+/** Units hidden for this module (shown as a hint so learners know they exist). */
+export function hiddenUnitsFor(course: CourseMeta, module: Module) {
+  return course.units.filter((u) => u.module && u.module !== module)
+}
+
+/**
+ * Finds a lesson. With a module, "previous / next" walk only that module's lessons
+ * (a hidden lesson opened by direct link still works, using the full list).
+ */
+export function findLesson(courseId: string | undefined, lessonId: string | undefined, module?: Module): LessonRef | null {
   const course = getCourse(courseId)
   if (!course) return null
-  const flat = course.units.flatMap((u) => u.lessons)
+  const visible = unitsFor(course, module).flatMap((u) => u.lessons)
+  const flat = visible.some((l) => l.id === lessonId) ? visible : course.units.flatMap((u) => u.lessons)
   const index = flat.findIndex((l) => l.id === lessonId)
   if (index < 0) return null
   const unit = course.units.find((u) => u.lessons.some((l) => l.id === lessonId))!
@@ -31,8 +46,8 @@ export function lessonLocation(lessonId: string): LessonRef | null {
   return null
 }
 
-export function courseLessonIds(course: CourseMeta) {
-  return course.units.flatMap((u) => u.lessons.map((l) => l.id))
+export function courseLessonIds(course: CourseMeta, module?: Module) {
+  return unitsFor(course, module).flatMap((u) => u.lessons.map((l) => l.id))
 }
 
 const loaders: Record<string, () => Promise<{ units: { lessons: { id: string; blocks: Block[] }[] }[] }>> = {

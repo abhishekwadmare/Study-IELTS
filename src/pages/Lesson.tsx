@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import type { Block, Passage } from '../content/types'
-import { findLesson, loadLessonBlocks, type LessonRef } from '../content/courses'
+import { findLesson, loadLessonBlocks, unitsFor, type LessonRef } from '../content/courses'
+import { useModule } from '../lib/auth'
 import { SKILL_STYLE } from '../content/skills'
 import { useProgress, useStudyTimer } from '../lib/progress'
 import { sfx } from '../lib/sounds'
@@ -15,7 +16,7 @@ import { SoundToggle, StatPills } from '../layouts/AppLayout'
 
 export default function LessonPage() {
   const { courseId, lessonId } = useParams()
-  const ref = findLesson(courseId, lessonId)
+  const ref = findLesson(courseId, lessonId, useModule())
   if (!ref) return <Navigate to={`/courses/${courseId ?? ''}`} replace />
   // A fresh audio player per lesson: leaving a lesson stops its recording.
   return (
@@ -42,12 +43,13 @@ function useLessonBlocks(courseId: string, lessonId: string) {
 
 function Curriculum({ lessonRef }: { lessonRef: LessonRef }) {
   const { completed } = useProgress()
+  const module = useModule()
   const { course, lesson } = lessonRef
   const st = SKILL_STYLE[course.id]
   return (
     <nav className="space-y-5" aria-label="Lessons in this course">
-      {course.units
-        .filter((u) => u.lessons.length)
+      {unitsFor(course, module)
+        .filter((u) => u.lessons.length || u.lessons.some((l) => l.id === lesson.id))
         .map((u) => (
           <div key={u.id}>
             <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-ink-soft/80">

@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import { useAuth } from '../lib/auth'
 import { useProgress } from '../lib/progress'
-import { COURSES, courseLessonIds, lessonLocation } from '../content/courses'
+import { COURSES, courseLessonIds, findLesson, lessonLocation, unitsFor } from '../content/courses'
+import { useModule } from '../lib/auth'
 import { SKILL_STYLE } from '../content/skills'
 import { ButtonLink, Card, ProgressBar, ProgressRing, formatMinutes, cx } from '../components/ui'
 
@@ -26,6 +27,7 @@ function useIsDesktop() {
 
 export default function Dashboard() {
   const desktop = useIsDesktop()
+  const module = useModule()
   const { profile } = useAuth()
   const p = useProgress()
   const goalPct = Math.min(1, p.todaySeconds / p.goalSeconds)
@@ -33,11 +35,12 @@ export default function Dashboard() {
 
   // Where to continue: the last lesson touched, or the next uncompleted one after it.
   const resume = (() => {
-    const last = p.lastLesson ? lessonLocation(p.lastLesson) : null
+    const found = p.lastLesson ? lessonLocation(p.lastLesson) : null
+    const last = found ? findLesson(found.course.id, found.lesson.id, module) : null
     if (last) {
       if (!p.completed.has(last.lesson.id)) return last
       const next = last.flat[last.index + 1]
-      if (next) return lessonLocation(next.id)
+      if (next) return findLesson(last.course.id, next.id, module)
     }
     return lessonLocation(COURSES[0].units[0].lessons[0].id)
   })()
@@ -145,7 +148,7 @@ export default function Dashboard() {
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {COURSES.filter((c) => c.id !== 'tests').map((c, i) => {
-          const ids = courseLessonIds(c)
+          const ids = courseLessonIds(c, module)
           const done = ids.filter((id) => p.completed.has(id)).length
           const st = SKILL_STYLE[c.id]
           return (
@@ -156,7 +159,7 @@ export default function Dashboard() {
                   {!c.available && <span className="rounded-full bg-line/5 px-2 py-0.5 text-[11px] font-semibold text-ink-soft/80">Coming soon</span>}
                 </div>
                 <p className="mt-3 font-bold">{st.label}</p>
-                <p className="text-xs text-ink-soft/80">{c.available ? `${done}/${ids.length} lessons` : `${c.units.length} units`}</p>
+                <p className="text-xs text-ink-soft/80">{c.available ? `${done}/${ids.length} lessons` : `${unitsFor(c, module).length} units`}</p>
                 <ProgressBar value={ids.length ? done / ids.length : 0} color={st.bg} className="mt-3" />
               </Link>
             </motion.div>

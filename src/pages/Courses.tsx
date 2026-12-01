@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useProgress } from '../lib/progress'
-import { COURSES, courseLessonIds, getCourse } from '../content/courses'
+import { COURSES, courseLessonIds, getCourse, hiddenUnitsFor, unitsFor } from '../content/courses'
+import { MODULE_LABEL, useModule } from '../lib/auth'
 import { SKILL_STYLE } from '../content/skills'
 import { ButtonLink, Chip, ProgressBar, cx } from '../components/ui'
 
 export function Catalogue() {
   const { completed } = useProgress()
+  const module = useModule()
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <h1 className="text-2xl font-extrabold sm:text-3xl">Courses</h1>
@@ -15,7 +17,7 @@ export function Catalogue() {
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         {COURSES.map((c, i) => {
           const st = SKILL_STYLE[c.id]
-          const ids = courseLessonIds(c)
+          const ids = courseLessonIds(c, module)
           const done = ids.filter((id) => completed.has(id)).length
           return (
             <motion.div key={c.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} whileHover={{ y: -5 }}>
@@ -30,7 +32,7 @@ export function Catalogue() {
                 <div className="p-6">
                   <p className="text-sm text-ink-soft/80">{c.description}</p>
                   <div className="mt-4 flex items-center gap-3 text-xs font-semibold text-ink-soft/80">
-                    <span>{c.units.length} {c.id === 'tests' ? 'tests' : 'units'}</span>
+                    <span>{unitsFor(c, module).length} {c.id === 'tests' ? 'tests' : 'units'}</span>
                     {c.available && <span>· {ids.length} lessons</span>}
                     {!c.available && <Chip className="bg-line/5">Coming soon</Chip>}
                   </div>
@@ -54,14 +56,18 @@ export function CoursePage() {
   const { courseId } = useParams()
   const course = getCourse(courseId)
   const { completed, started, quizBest } = useProgress()
+  const module = useModule()
   const [open, setOpen] = useState<string | null>(null)
   if (!course) return <Navigate to="/courses" replace />
   const st = SKILL_STYLE[course.id]
-  const ids = courseLessonIds(course)
+  const units = unitsFor(course, module)
+  const hidden = hiddenUnitsFor(course, module)
+  const ids = courseLessonIds(course, module)
   const done = ids.filter((id) => completed.has(id)).length
-  const next = course.units.flatMap((u) => u.lessons).find((l) => !completed.has(l.id))
-  const openUnit = open ?? course.units.find((u) => u.lessons.some((l) => !completed.has(l.id)))?.id ?? null
-  const totalMin = course.units.flatMap((u) => u.lessons).reduce((s, l) => s + l.minutes, 0)
+  const next = units.flatMap((u) => u.lessons).find((l) => !completed.has(l.id))
+  const openUnit = open ?? units.find((u) => u.lessons.some((l) => !completed.has(l.id)))?.id ?? null
+  const totalMin = units.flatMap((u) => u.lessons).reduce((s, l) => s + l.minutes, 0)
+  const hasModuleContent = course.units.some((u) => u.module)
 
   return (
     <div>
@@ -80,9 +86,14 @@ export function CoursePage() {
           <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">{course.title}</h1>
           <p className="mt-2 max-w-2xl text-white/85">{course.description}</p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-            <Chip className="bg-white/15">{course.units.length} {course.id === 'tests' ? 'tests' : 'units'}</Chip>
+            <Chip className="bg-white/15">{units.length} {course.id === 'tests' ? 'tests' : 'units'}</Chip>
             {course.available && <Chip className="bg-white/15">{ids.length} lessons</Chip>}
             {course.available && <Chip className="bg-white/15">≈ {Math.round(totalMin / 60)} hours</Chip>}
+            {hasModuleContent && (
+              <Link to="/profile" className="rounded-full bg-white/25 px-2.5 py-0.5 hover:bg-white/35" title="Change in your Profile">
+                {MODULE_LABEL[module]} · change
+              </Link>
+            )}
           </div>
           {course.available && (
             <div className="mt-6 max-w-md">
@@ -109,7 +120,7 @@ export function CoursePage() {
             </p>
           )}
           <div className="mt-4 space-y-3">
-            {course.units.map((u) => {
+            {units.map((u) => {
               const uDone = u.lessons.filter((l) => completed.has(l.id)).length
               const isOpen = openUnit === u.id
               const complete = u.lessons.length > 0 && uDone === u.lessons.length
@@ -182,6 +193,15 @@ export function CoursePage() {
               )
             })}
           </div>
+          {hidden.length > 0 && (
+            <p className="mt-4 rounded-xl bg-line/[0.03] px-4 py-3 text-sm text-ink-soft/80 ring-1 ring-line/10">
+              {hidden.length === 1 ? `1 unit is` : `${hidden.length} units are`} only for {MODULE_LABEL[module === 'academic' ? 'general' : 'academic']} (
+              {hidden.map((u) => u.title).join(', ')}). You’re studying for <strong className="text-ink">{MODULE_LABEL[module]}</strong>.{' '}
+              <Link to="/profile" className="font-semibold text-cam-500 hover:underline">
+                Change in Profile
+              </Link>
+            </p>
+          )}
         </div>
         {course.outcomes.length > 0 && (
           <aside>

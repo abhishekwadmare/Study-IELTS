@@ -7,6 +7,7 @@ import { Button, ButtonLink, FullPageSpinner, cx } from '../components/ui'
 import { Logo } from '../layouts/AppLayout'
 import { ConfettiLayer, fireConfetti } from '../components/Celebrations'
 import { sfx } from '../lib/sounds'
+import type { Module } from '../content/types'
 
 function Shell({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
   return (
@@ -139,6 +140,7 @@ export function Signup() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [module, setModule] = useState<Module>('academic')
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -154,11 +156,15 @@ export function Signup() {
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { display_name: name.trim() }, emailRedirectTo: appUrl('home') },
+      options: { data: { display_name: name.trim(), module_pref: module }, emailRedirectTo: appUrl('home') },
     })
     setLoading(false)
     if (error) return setError(friendly(error.message))
-    if (data.session) nav('/pending')
+    if (data.session) {
+      // Save the choice on the profile too (works even before the database stores it from sign-up).
+      await supabase.from('profiles').update({ module_pref: module }).eq('id', data.session.user.id)
+      nav('/pending')
+    }
     else setDone(true)
   }
 
@@ -189,6 +195,7 @@ export function Signup() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="At least 8 characters"
         />
+        <ModulePicker value={module} onChange={setModule} />
         {error && <Alert kind="error">{error}</Alert>}
         <Button type="submit" size="lg" className="w-full" loading={loading}>
           Sign up
@@ -364,5 +371,37 @@ export function Pending() {
         )}
       </motion.div>
     </div>
+  )
+}
+
+/** Academic or General Training. Academic is preselected; it can be changed later in Profile. */
+export function ModulePicker({ value, onChange }: { value: Module; onChange: (m: Module) => void }) {
+  const options: { id: Module; label: string; text: string }[] = [
+    { id: 'academic', label: 'Academic', text: 'University or professional registration' },
+    { id: 'general', label: 'General Training', text: 'Work or migration' },
+  ]
+  return (
+    <fieldset>
+      <legend className="mb-1.5 text-sm font-semibold">Which IELTS are you taking?</legend>
+      <div className="grid grid-cols-2 gap-2" role="radiogroup">
+        {options.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            aria-checked={value === o.id}
+            onClick={() => onChange(o.id)}
+            className={cx(
+              'cursor-pointer rounded-xl p-3 text-left ring-1 transition',
+              value === o.id ? 'bg-cam-50 ring-2 ring-cam-500' : 'bg-surface ring-line/10 hover:bg-cam-50',
+            )}
+          >
+            <span className="block text-sm font-bold">{o.label}</span>
+            <span className="block text-xs text-ink-soft/80">{o.text}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-1.5 text-xs text-ink-soft/80">Not sure? Most people take Academic. You can change this any time in your Profile.</p>
+    </fieldset>
   )
 }

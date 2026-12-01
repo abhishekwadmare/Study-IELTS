@@ -4,6 +4,8 @@ import { supabase } from '../lib/supabase'
 import type { Profile } from '../lib/auth'
 import { levelFor, localDay, streakFrom } from '../lib/gamify'
 import { COURSES, courseLessonIds, lessonLocation } from '../content/courses'
+import type { Module } from '../content/types'
+import { MODULE_LABEL } from '../lib/auth'
 import { Button, Card, Chip, ProgressBar, Spinner, formatMinutes, cx } from '../components/ui'
 
 type Stats = { xp: number; completed: string[]; quizzes: { score: number; max: number }[]; days: Map<string, number>; lastActive: string | null }
@@ -101,7 +103,7 @@ export default function Admin() {
     )
 
   const list = profiles.filter((p) => p.status === tab)
-  const totalLessons = COURSES.filter((c) => c.available).reduce((s, c) => s + courseLessonIds(c).length, 0)
+  const totalLessonsFor = (m: Module) => COURSES.filter((c) => c.available).reduce((s, c) => s + courseLessonIds(c, m).length, 0)
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
@@ -178,6 +180,8 @@ export default function Admin() {
               .filter(([d]) => d >= localDay(new Date(Date.now() - 6 * 864e5)))
               .reduce((a, [, v]) => a + v, 0)
             const last = s?.completed.length ? lessonLocation(s.completed[s.completed.length - 1]) : null
+            const learnerModule: Module = p.module_pref === 'general' ? 'general' : 'academic'
+            const totalLessons = totalLessonsFor(learnerModule)
             return (
               <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}>
                 <Card className="p-5">
@@ -191,7 +195,9 @@ export default function Admin() {
                         {p.is_admin && <Chip className="bg-navy-900 text-white">Admin</Chip>}
                       </p>
                       <p className="truncate text-sm text-ink-soft/80">{p.email}</p>
-                      <p className="mt-0.5 text-xs text-ink-soft/80">Joined {new Date(p.created_at).toLocaleDateString()}</p>
+                      <p className="mt-0.5 text-xs text-ink-soft/80">
+                        Joined {new Date(p.created_at).toLocaleDateString()} · {MODULE_LABEL[p.module_pref === 'general' ? 'general' : 'academic']}
+                      </p>
                     </div>
                     <Chip className={STATUS_STYLE[p.status]}>{p.status}</Chip>
                   </div>
