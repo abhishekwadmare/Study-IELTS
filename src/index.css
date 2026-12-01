@@ -92,3 +92,24 @@ h3 {
   outline: 3px solid var(--color-cam-400);
   outline-offset: 2px;
 }
+
+/* Page fade-in. A CSS animation always finishes (unlike JS exit animations), and
+   `both` keeps the final, fully visible state. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in {
+  animation: page-in 0.2s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-in {
+    animation: none;
+  }
+}
