@@ -53,7 +53,7 @@ function YAxis({ min, max, step, unit = '' }: { min: number; max: number; step: 
 export function ChartView({ chart }: { chart: Chart }) {
   if (chart.kind === 'pie') return <Pies chart={chart} />
 
-  const min = chart.kind === 'line' ? (chart.yMin ?? 0) : 0
+  const min = chart.yMin ?? 0
   const max = chart.yMax
   const y = (v: number) => PAD.t + plotH - ((v - min) / (max - min)) * plotH
   const n = chart.x.length
@@ -114,7 +114,7 @@ export function ChartView({ chart }: { chart: Chart }) {
   return (
     <Frame title={chart.title} legend={chart.series.map((s) => s.name)}>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full text-ink" role="img" aria-label={chart.title}>
-        <YAxis min={0} max={max} step={chart.yStep} unit={chart.unit} />
+        <YAxis min={min} max={max} step={chart.yStep} unit={chart.unit} />
         {chart.x.map((label, i) => {
           const gx = PAD.l + i * group
           let acc = 0
@@ -129,7 +129,7 @@ export function ChartView({ chart }: { chart: Chart }) {
                   return <rect key={s.name} x={gx + (group - barW) / 2} y={top} width={barW} height={Math.max(0, h)} fill={COLORS[j % COLORS.length]} />
                 }
                 return (
-                  <rect key={s.name} x={gx + group * 0.15 + j * barW} y={y(v)} width={barW - 2} height={Math.max(0, y(0) - y(v))} rx="2" fill={COLORS[j % COLORS.length]} />
+                  <rect key={s.name} x={gx + group * 0.15 + j * barW} y={Math.min(y(v), y(0))} width={barW - 2} height={Math.abs(y(0) - y(v))} rx="2" fill={COLORS[j % COLORS.length]} />
                 )
               })}
               <text x={gx + group / 2} y={H - PAD.b + 16} textAnchor="middle" fontSize="11" fill="currentColor" fillOpacity="0.8">
