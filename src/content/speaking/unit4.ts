@@ -182,6 +182,7 @@ export const unit4: Unit = {
             id: 's4-pairs',
             title: '2.2 Record yourself saying the word pairs',
             part: 1,
+            label: 'Pronunciation drill',
             prompt: `Say each pair clearly, then listen back. Which pairs sound the same when you say them? Those are your sounds to practise.\n\n${pairs.map(([a, b]) => `${a} / ${b}`).join(' · ')}`,
             talkSeconds: 60,
           },
