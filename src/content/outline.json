@@ -874,28 +874,140 @@
     "id": "writing-2",
     "number": 2,
     "title": "Task 1: Comparing and contrasting",
-    "summary": "",
-    "skills": [],
+    "summary": "Avoid repetition, spot peaks, troughs and trends, use the right tenses, and write numbers accurately.",
+    "skills": [
+     "Lexical Resource: avoiding repetition",
+     "Comparing and contrasting data",
+     "Tenses for trends",
+     "Describing numbers accurately"
+    ],
     "module": "academic",
-    "lessons": []
+    "lessons": [
+     {
+      "id": "w2-1",
+      "title": "Avoiding repetition",
+      "minutes": 12,
+      "quizIds": [
+       "w2-1.1",
+       "w2-1.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w2-2",
+      "title": "Comparing and contrasting data",
+      "minutes": 20,
+      "quizIds": [
+       "w2-2.1",
+       "w2-2.2",
+       "w2-2.3",
+       "w2-2.4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w2-3",
+      "title": "Describing numbers accurately",
+      "minutes": 30,
+      "quizIds": [
+       "w2-3.2",
+       "w2-3.3",
+       "w2-3.4"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-3",
     "number": 3,
     "title": "Task 1: Describing diagrams",
-    "summary": "",
-    "skills": [],
+    "summary": "Understand a process diagram, describe it in the passive with clear sequencing, and use vocabulary accurately.",
+    "skills": [
+     "Understanding a diagram",
+     "Describing a process",
+     "Coherence and cohesion",
+     "Lexical Resource: accuracy"
+    ],
     "module": "academic",
-    "lessons": []
+    "lessons": [
+     {
+      "id": "w3-1",
+      "title": "Understanding a diagram",
+      "minutes": 12,
+      "quizIds": [
+       "w3-1.2",
+       "w3-1.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w3-2",
+      "title": "Describing a process: coherence and cohesion",
+      "minutes": 25,
+      "quizIds": [
+       "w3-2.1",
+       "w3-2.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w3-3",
+      "title": "Lexical Resource: being accurate",
+      "minutes": 15,
+      "quizIds": [
+       "w3-3.1",
+       "w3-3.2",
+       "w3-3.3"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-4",
     "number": 4,
     "title": "Task 1: Describing maps",
-    "summary": "",
-    "skills": [],
+    "summary": "Describe what is where on a map, explain how a place has changed, and get the grammar of change right.",
+    "skills": [
+     "Describing a map",
+     "Describing changes in a place",
+     "Present perfect passive",
+     "Paragraphing"
+    ],
     "module": "academic",
-    "lessons": []
+    "lessons": [
+     {
+      "id": "w4-1",
+      "title": "Describing a map",
+      "minutes": 15,
+      "quizIds": [
+       "w4-1.1",
+       "w4-1.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w4-2",
+      "title": "Describing changes in a place",
+      "minutes": 12,
+      "quizIds": [
+       "w4-2.1",
+       "w4-2.2"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w4-3",
+      "title": "Grammatical Accuracy",
+      "minutes": 30,
+      "quizIds": [
+       "w4-3.1",
+       "w4-3.2"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-5",

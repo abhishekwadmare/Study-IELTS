@@ -88,7 +88,7 @@ export function CoursePage() {
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
             <Chip className="bg-white/15">{units.length} {course.id === 'tests' ? 'tests' : 'units'}</Chip>
             {course.available && <Chip className="bg-white/15">{ids.length} lessons</Chip>}
-            {course.available && <Chip className="bg-white/15">≈ {Math.round(totalMin / 60)} hours</Chip>}
+            {course.available && <Chip className="bg-white/15">≈ {Math.max(1, Math.round(totalMin / 60))} {Math.max(1, Math.round(totalMin / 60)) === 1 ? "hour" : "hours"}</Chip>}
             {hasModuleContent && (
               <Link to="/profile" className="rounded-full bg-white/25 px-2.5 py-0.5 hover:bg-white/35" title="Change in your Profile">
                 {MODULE_LABEL[module]} · change

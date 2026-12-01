@@ -61,6 +61,8 @@ export type Chart =
       x: string[]
       series: { name: string; values: number[] }[]
       stacked?: boolean
+      /** Below zero, for charts with negative values. */
+      yMin?: number
       yMax: number
       yStep: number
       unit?: string
