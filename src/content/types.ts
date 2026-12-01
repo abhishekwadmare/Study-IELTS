@@ -18,6 +18,10 @@ export type Block =
   | { type: 'quiz'; quiz: Quiz }
   | { type: 'transcript'; track: number; md: string }
   | { type: 'reflect'; prompt: string; model?: string }
+  /** A line, bar or pie chart drawn from data (Writing Task 1). */
+  | { type: 'chart'; chart: Chart }
+  /** A timed writing task with word count, model answer and band self-assessment. */
+  | { type: 'write'; task: WritingTask }
   /** A reading passage. Lessons with passages get a floating "Passage" button that opens it in a side panel. */
   | { type: 'passage'; passage: Passage }
   /** A hand-drawn diagram from src/content/figures (maps, plans, machines). */
@@ -35,6 +39,47 @@ export type Question =
   | { kind: 'gap'; id: string; prompt: string; accept: string[]; explain?: string }
   /** Choose a letter/option from a shared list for one item (e.g. matching A–F). */
   | { kind: 'match'; id: string; prompt: string; options: string[]; answer: number; explain?: string }
+
+export type Chart =
+  | {
+      kind: 'line'
+      title: string
+      x: (string | number)[]
+      series: { name: string; values: number[] }[]
+      yMin?: number
+      yMax: number
+      yStep: number
+      unit?: string
+      xLabel?: string
+      yLabel?: string
+      /** Shade the area between two series (e.g. a projection range). */
+      band?: { from: string; to: string; label?: string }
+    }
+  | {
+      kind: 'bar'
+      title: string
+      x: string[]
+      series: { name: string; values: number[] }[]
+      stacked?: boolean
+      yMax: number
+      yStep: number
+      unit?: string
+      yLabel?: string
+    }
+  | { kind: 'pie'; title: string; pies: { label: string; slices: { name: string; value: number }[] }[] }
+
+export type WritingTask = {
+  id: string
+  title: string
+  /** The task as the learner sees it (markdown). */
+  prompt: string
+  minWords: number
+  minutes: number
+  /** Which band-descriptor checklist to use. */
+  criteria: 'task1' | 'letter' | 'task2'
+  /** The book's model answer, shown after submitting. */
+  model?: string
+}
 
 export type Passage = {
   id: string
