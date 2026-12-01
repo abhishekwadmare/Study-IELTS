@@ -139,21 +139,53 @@ export function Chip({ children, className }: { children: ReactNode; className?:
   return <span className={cx('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold', className)}>{children}</span>
 }
 
-/** Renders a tiny markdown subset: **bold**, *italic*, line breaks and paragraphs. */
+/** Renders a tiny markdown subset: **bold**, *italic*, "## heading", "- " and "1. " lists, line breaks and paragraphs. */
 export function Md({ text, className }: { text: string; className?: string }) {
-  const paras = text.split(/\n{2,}/)
+  // Split each paragraph into runs of plain lines, bullet lines and numbered lines.
+  const blocks: { kind: 'p' | 'ul' | 'ol' | 'h'; lines: string[] }[] = []
+  for (const para of text.split(/\n{2,}/)) {
+    let prev: (typeof blocks)[number] | null = null
+    for (const line of para.split('\n')) {
+      const kind = line.startsWith('## ') ? 'h' : /^- /.test(line) ? 'ul' : /^\d+\. /.test(line) ? 'ol' : 'p'
+      if (prev && prev.kind === kind && kind !== 'h') prev.lines.push(line)
+      else blocks.push((prev = { kind, lines: [line] }))
+    }
+  }
   return (
     <div className={cx('space-y-3', className)}>
-      {paras.map((p, i) => (
-        <p key={i}>
-          {p.split('\n').map((line, j, arr) => (
-            <Fragment key={j}>
-              <Inline text={line} />
-              {j < arr.length - 1 && <br />}
-            </Fragment>
-          ))}
-        </p>
-      ))}
+      {blocks.map((b, i) =>
+        b.kind === 'h' ? (
+          <h3 key={i} className="pt-2 text-lg font-extrabold">
+            <Inline text={b.lines[0].slice(3)} />
+          </h3>
+        ) : b.kind === 'ul' || b.kind === 'ol' ? (
+          (() => {
+            const List = b.kind
+            return (
+              <List
+                key={i}
+                start={b.kind === 'ol' ? parseInt(b.lines[0], 10) : undefined}
+                className={cx('space-y-1 pl-5', b.kind === 'ul' ? 'list-disc' : 'list-decimal')}
+              >
+                {b.lines.map((l, j) => (
+                  <li key={j}>
+                    <Inline text={l.replace(/^(- |\d+\. )/, '')} />
+                  </li>
+                ))}
+              </List>
+            )
+          })()
+        ) : (
+          <p key={i}>
+            {b.lines.map((line, j, arr) => (
+              <Fragment key={j}>
+                <Inline text={line} />
+                {j < arr.length - 1 && <br />}
+              </Fragment>
+            ))}
+          </p>
+        ),
+      )}
     </div>
   )
 }

@@ -22,6 +22,8 @@ export type Block =
   | { type: 'chart'; chart: Chart }
   /** A timed writing task with word count, model answer and band self-assessment. */
   | { type: 'write'; task: WritingTask }
+  /** A speaking practice: optional prep time with notes, a recorder with a target time, and band self-assessment. */
+  | { type: 'speak'; task: SpeakingTask }
   /** A reading passage. Lessons with passages get a floating "Passage" button that opens it in a side panel. */
   | { type: 'passage'; passage: Passage }
   /** A hand-drawn diagram from src/content/figures (maps, plans, machines). */
@@ -80,6 +82,21 @@ export type WritingTask = {
   /** Which band-descriptor checklist to use. */
   criteria: 'task1' | 'letter' | 'task2'
   /** The book's model answer, shown after submitting. */
+  model?: string
+}
+
+export type SpeakingTask = {
+  id: string
+  title: string
+  /** Which part of the Speaking test this practises (sets the checklist and the look of the prompt). */
+  part: 1 | 2 | 3
+  /** The questions or Part 2 cue card (markdown). */
+  prompt: string
+  /** Preparation time with a notes box (Part 2: 60). */
+  prepSeconds?: number
+  /** How long to aim to speak for. */
+  talkSeconds: number
+  /** A sample answer, shown after self-assessing. */
   model?: string
 }
 
