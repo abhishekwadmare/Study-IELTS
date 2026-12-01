@@ -1402,18 +1402,75 @@
   "id": "tests",
   "title": "Practice Tests",
   "tagline": "The real thing, timed",
-  "description": "Eight full practice tests with exam timing and band score estimates. Test 1 is fully guided.",
+  "description": "Eight full practice tests with exam timing, instant marking and band estimates. Test 1 is fully guided.",
   "emoji": "🏁",
-  "available": false,
-  "outcomes": [],
+  "available": true,
+  "outcomes": [
+   "Sit full Listening and Reading papers against the clock",
+   "Get a raw score out of 40 and an estimated band for each paper",
+   "See every answer explained after you submit",
+   "Practise Writing and Speaking under exam timing, with self-assessment"
+  ],
   "units": [
    {
     "id": "test-1",
     "number": 1,
     "title": "Practice Test 1 (guided)",
-    "summary": "",
-    "skills": [],
-    "lessons": []
+    "summary": "A complete Academic test with the book’s tips beside the questions: Listening, Reading, Writing and Speaking.",
+    "skills": [
+     "Listening · 30 min",
+     "Reading · 60 min",
+     "Writing · 60 min",
+     "Speaking · 11–14 min"
+    ],
+    "lessons": [
+     {
+      "id": "t1-listening",
+      "title": "Listening",
+      "minutes": 30,
+      "exam": {
+       "paper": "listening",
+       "minutes": 30
+      },
+      "quizIds": [
+       "t1-l1",
+       "t1-l2",
+       "t1-l3",
+       "t1-l4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "t1-reading",
+      "title": "Academic Reading",
+      "minutes": 60,
+      "exam": {
+       "paper": "reading",
+       "minutes": 60,
+       "module": "academic"
+      },
+      "quizIds": [
+       "t1-r1",
+       "t1-r2",
+       "t1-r3"
+      ],
+      "passages": 3
+     },
+     {
+      "id": "t1-writing",
+      "title": "Academic Writing",
+      "minutes": 60,
+      "quizIds": [],
+      "passages": 0
+     },
+     {
+      "id": "t1-speaking",
+      "title": "Speaking",
+      "minutes": 15,
+      "quizIds": [],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "test-2",
@@ -1469,6 +1526,24 @@
     "title": "Practice Test 8",
     "summary": "",
     "skills": [],
+    "lessons": []
+   },
+   {
+    "id": "test-9",
+    "number": 9,
+    "title": "General Training Reading & Writing Test A",
+    "summary": "",
+    "skills": [],
+    "module": "general",
+    "lessons": []
+   },
+   {
+    "id": "test-10",
+    "number": 10,
+    "title": "General Training Reading & Writing Test B",
+    "summary": "",
+    "skills": [],
+    "module": "general",
     "lessons": []
    }
   ]

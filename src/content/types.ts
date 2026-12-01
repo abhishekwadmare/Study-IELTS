@@ -129,6 +129,15 @@ export type Lesson = {
   title: string
   minutes: number
   blocks: Block[]
+  /** Makes this lesson a timed practice-test paper (answers hidden until the learner submits). */
+  exam?: ExamPaper
+}
+
+export type ExamPaper = {
+  paper: 'listening' | 'reading'
+  minutes: number
+  /** Which band table to use for Reading. */
+  module?: Module
 }
 
 export type Unit = {

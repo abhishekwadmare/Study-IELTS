@@ -8,6 +8,8 @@ import { SKILL_STYLE } from '../content/skills'
 import { useProgress, useStudyTimer } from '../lib/progress'
 import { sfx } from '../lib/sounds'
 import { LessonBlocks } from '../components/LessonBlocks'
+import { ExamPaper } from '../components/ExamPaper'
+import type { ExamMode } from '../lib/exam'
 import { PassageCard } from '../components/PassageCard'
 import { AudioProvider, useAudioActive } from '../components/AudioPlayer'
 import { Button, cx } from '../components/ui'
@@ -139,6 +141,7 @@ function LessonView({ lessonRef }: { lessonRef: LessonRef }) {
   const [sidebar, setSidebar] = useState(true)
   const [reader, setReader] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [examMode, setExamMode] = useState<ExamMode>('idle')
   const { scrollYProgress } = useScroll()
   const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 30 })
   useStudyTimer()
@@ -148,6 +151,7 @@ function LessonView({ lessonRef }: { lessonRef: LessonRef }) {
     window.scrollTo({ top: 0 })
     setMenu(false)
     setReader(false)
+    setExamMode('idle')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id])
 
@@ -156,7 +160,8 @@ function LessonView({ lessonRef }: { lessonRef: LessonRef }) {
   const next = flat[index + 1]
   const isDone = completed.has(lesson.id)
   const unitDone = unit.lessons.every((l) => completed.has(l.id) || l.id === lesson.id)
-  const passages = (blocks ?? []).flatMap((b) => (b.type === 'passage' ? [b.passage] : []))
+  // In a test paper the passages stay hidden until the timer starts.
+  const passages = lesson.exam && examMode === 'idle' ? [] : (blocks ?? []).flatMap((b) => (b.type === 'passage' ? [b.passage] : []))
   const required = lesson.quizIds
   const checkedCount = required.filter((id) => quizBest.has(id)).length
   const canComplete = isDone || checkedCount === required.length
@@ -261,14 +266,26 @@ function LessonView({ lessonRef }: { lessonRef: LessonRef }) {
             <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{lesson.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-3 text-sm text-ink-soft/80">
               <span>⏱ {lesson.minutes} min</span>
-              <span>· {required.length} exercises</span>
+              {lesson.exam ? <span>· 40 questions</span> : <span>· {required.length} exercises</span>}
               {isDone && <span className="font-semibold text-emerald-700">· ✓ Completed</span>}
             </p>
           </motion.div>
 
           <div className="mt-6">
             {blocks ? (
-              <LessonBlocks blocks={blocks} accent={st.hex} lessonId={lesson.id} />
+              lesson.exam ? (
+                <ExamPaper
+                  paper={lesson.exam}
+                  blocks={blocks}
+                  lessonId={lesson.id}
+                  quizIds={required}
+                  accent={st.hex}
+                  mode={examMode}
+                  setMode={setExamMode}
+                />
+              ) : (
+                <LessonBlocks blocks={blocks} accent={st.hex} lessonId={lesson.id} />
+              )
             ) : error ? (
               <div className="rounded-2xl bg-rose-50 p-5 text-sm text-rose-800 ring-1 ring-rose-100">
                 Couldn’t load this lesson. Check your connection and{' '}
@@ -287,7 +304,7 @@ function LessonView({ lessonRef }: { lessonRef: LessonRef }) {
             )}
           </div>
 
-          {blocks && (
+          {blocks && !(lesson.exam && examMode !== 'submitted' && !isDone) && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
