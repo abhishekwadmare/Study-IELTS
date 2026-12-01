@@ -2,6 +2,7 @@
 // passages) is loaded on demand per course, so it is not part of the first download.
 import type { Block, CourseMeta, LessonMeta, UnitMeta } from './types'
 import outline from './outline.json'
+import { importWithReload } from '../lib/chunks'
 
 export const COURSES = outline as unknown as CourseMeta[]
 
@@ -35,8 +36,8 @@ export function courseLessonIds(course: CourseMeta) {
 }
 
 const loaders: Record<string, () => Promise<{ units: { lessons: { id: string; blocks: Block[] }[] }[] }>> = {
-  listening: () => import('./listening').then((m) => ({ units: m.listeningUnits })),
-  reading: () => import('./reading').then((m) => ({ units: m.readingUnits })),
+  listening: () => importWithReload(() => import('./listening')).then((m) => ({ units: m.listeningUnits })),
+  reading: () => importWithReload(() => import('./reading')).then((m) => ({ units: m.readingUnits })),
 }
 
 /** Loads the blocks of one lesson (downloads that course's content the first time). */
