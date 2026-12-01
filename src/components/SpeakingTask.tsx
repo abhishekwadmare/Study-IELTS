@@ -191,7 +191,7 @@ export function SpeakingTask({ task, accent }: { task: Task; accent: string }) {
             {task.title}
           </h3>
           <p className="mt-1 text-xs text-ink-soft/80">
-            Part {task.part}
+            {task.label ?? `Part ${task.part}`}
             {task.prepSeconds ? ` · ${task.prepSeconds / 60} min to prepare` : ''} · aim for {mmss(task.talkSeconds)}
             {attempts ? ` · ${attempts} attempt${attempts > 1 ? 's' : ''} saved` : ''}
           </p>

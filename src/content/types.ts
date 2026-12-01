@@ -90,6 +90,8 @@ export type SpeakingTask = {
   title: string
   /** Which part of the Speaking test this practises (sets the checklist and the look of the prompt). */
   part: 1 | 2 | 3
+  /** Overrides the “Part N” label (e.g. “Pronunciation drill”). */
+  label?: string
   /** The questions or Part 2 cue card (markdown). */
   prompt: string
   /** Preparation time with a notes box (Part 2: 60). */

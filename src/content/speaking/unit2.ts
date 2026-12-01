@@ -319,6 +319,7 @@ export const unit2: Unit = {
             id: 's2-rounding',
             title: '3.6 The rounding-off question',
             part: 1,
+            label: 'Part 2 follow-up question',
             prompt: '**Who do you think has the most influence in your life: your family or your friends? Why?**\n\nExpand your answer the way Sanem and Emanuele did: give reasons and a specific example.',
             talkSeconds: 40,
           },
