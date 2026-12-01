@@ -4,6 +4,7 @@ import type { Course, Module, Unit } from './types'
 import { listeningUnits } from './listening'
 import { readingUnits } from './reading'
 import { writingUnits } from './writing'
+import { speakingUnits } from './speaking'
 
 type StubTitle = string | [string, Module]
 const stub = (prefix: string, titles: StubTitle[]): Unit[] =>
@@ -89,11 +90,18 @@ export const FULL_COURSES: Course[] = [
     id: 'speaking',
     title: 'IELTS Speaking',
     tagline: 'Speak with confidence',
-    description: 'All three parts of the Speaking test with 17 real exam videos, recording practice and self-assessment.',
+    description: 'All three parts of the Speaking test with 17 real exam videos, a voice recorder for practice and band self-assessment.',
     emoji: '🎤',
-    available: false,
-    units: stub('speaking', ['Part 1: Familiar topics', 'Part 2: Giving a talk', 'Part 3: Abstract topics', 'Checking, correcting and assessing']),
-    outcomes: [],
+    available: true,
+    units: speakingUnits,
+    outcomes: [
+      'Know exactly what happens in each part of the Speaking test',
+      'Answer Part 1 questions naturally and fully, in the right tense',
+      'Make quick notes and keep talking for two minutes in Part 2',
+      'Give, expand and defend your opinions in Part 3',
+      'Improve your pronunciation, stress and chunking',
+      'Record yourself and judge your own band level',
+    ],
   },
   {
     id: 'tests',

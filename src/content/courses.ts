@@ -54,6 +54,7 @@ const loaders: Record<string, () => Promise<{ units: { lessons: { id: string; bl
   listening: () => importWithReload(() => import('./listening')).then((m) => ({ units: m.listeningUnits })),
   reading: () => importWithReload(() => import('./reading')).then((m) => ({ units: m.readingUnits })),
   writing: () => importWithReload(() => import('./writing')).then((m) => ({ units: m.writingUnits })),
+  speaking: () => importWithReload(() => import('./speaking')).then((m) => ({ units: m.speakingUnits })),
 }
 
 /** Loads the blocks of one lesson (downloads that course's content the first time). */

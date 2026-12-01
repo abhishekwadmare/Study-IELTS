@@ -7,6 +7,7 @@ import { FIGURES } from '../content/figures'
 import { PassageCard } from './PassageCard'
 import { ChartView } from './ChartView'
 import { WritingTask } from './WritingTask'
+import { SpeakingTask } from './SpeakingTask'
 import { Button, Inline, Md, cx } from './ui'
 import { useProgress } from '../lib/progress'
 import { useNote } from '../lib/notes'
@@ -145,6 +146,8 @@ function BlockView({ block: b, accent, noteId, guard }: { block: Block; accent: 
       return <ChartView chart={b.chart} />
     case 'write':
       return <WritingTask task={b.task} accent={accent} />
+    case 'speak':
+      return <SpeakingTask task={b.task} accent={accent} />
     case 'passage':
       return <PassageCard passage={b.passage} />
     case 'figure': {
