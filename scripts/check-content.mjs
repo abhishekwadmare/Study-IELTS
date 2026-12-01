@@ -24,6 +24,14 @@ for (const course of COURSES) {
       const where = `${course.id}/${lesson.id}`
       if (seen.lesson.has(lesson.id)) errors.push(`${where}: duplicate lesson id`)
       seen.lesson.add(lesson.id)
+      if (lesson.exam) {
+        // A practice-test paper is marked out of 40, like the real test ("choose TWO" = 2 marks).
+        const marks = lesson.blocks
+          .filter((b) => b.type === 'quiz')
+          .flatMap((b) => b.quiz.questions)
+          .reduce((n, q) => n + (q.kind === 'multi' ? q.answer.length : 1), 0)
+        if (marks !== 40) errors.push(`${where}: exam paper has ${marks} marks, expected 40`)
+      }
       for (const b of lesson.blocks) {
         if ((b.type === 'audio' || b.type === 'transcript') && !tracks.has(b.track)) errors.push(`${where}: unknown track ${b.track}`)
         if (b.type === 'video' && !videos.has(b.video)) errors.push(`${where}: unknown video ${b.video}`)

@@ -5,6 +5,7 @@ import { listeningUnits } from './listening'
 import { readingUnits } from './reading'
 import { writingUnits } from './writing'
 import { speakingUnits } from './speaking'
+import { testUnits } from './tests'
 
 type StubTitle = string | [string, Module]
 const stub = (prefix: string, titles: StubTitle[]): Unit[] =>
@@ -107,10 +108,26 @@ export const FULL_COURSES: Course[] = [
     id: 'tests',
     title: 'Practice Tests',
     tagline: 'The real thing, timed',
-    description: 'Eight full practice tests with exam timing and band score estimates. Test 1 is fully guided.',
+    description: 'Eight full practice tests with exam timing, instant marking and band estimates. Test 1 is fully guided.',
     emoji: '🏁',
-    available: false,
-    units: stub('test', ['Practice Test 1 (guided)', 'Practice Test 2', 'Practice Test 3', 'Practice Test 4', 'Practice Test 5', 'Practice Test 6', 'Practice Test 7', 'Practice Test 8']),
-    outcomes: [],
+    available: true,
+    units: withStubs('test', testUnits, [
+      'Practice Test 1 (guided)',
+      'Practice Test 2',
+      'Practice Test 3',
+      'Practice Test 4',
+      'Practice Test 5',
+      'Practice Test 6',
+      'Practice Test 7',
+      'Practice Test 8',
+      ['General Training Reading & Writing Test A', 'general'],
+      ['General Training Reading & Writing Test B', 'general'],
+    ]),
+    outcomes: [
+      'Sit full Listening and Reading papers against the clock',
+      'Get a raw score out of 40 and an estimated band for each paper',
+      'See every answer explained after you submit',
+      'Practise Writing and Speaking under exam timing, with self-assessment',
+    ],
   },
 ]

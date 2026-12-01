@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import type { Question, Quiz as QuizT } from '../content/types'
 import { normalise } from '../lib/gamify'
@@ -6,6 +6,7 @@ import { useProgress } from '../lib/progress'
 import { Button, Inline, cx } from './ui'
 import { fireConfetti } from './Celebrations'
 import { sfx } from '../lib/sounds'
+import { examPoints, useExam } from '../lib/exam'
 
 type Answer = number | number[] | string | undefined
 
@@ -53,10 +54,29 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
 
   const set = (id: string, a: Answer) => !checked && setAnswers((s) => ({ ...s, [id]: a }))
 
-  const check = async () => {
+  // Exam mode: no per-exercise checking; everything is marked when the paper is submitted.
+  const exam = useExam()
+  const examPts = useMemo(() => {
+    const r = quiz.questions.map((q) => examPoints(q, answers[q.id]))
+    return { points: r.reduce((a, b) => a + b.points, 0), max: r.reduce((a, b) => a + b.max, 0) }
+  }, [quiz, answers])
+  const setAnswered = exam?.setAnswered
+  useEffect(() => setAnswered?.(quiz.id, answered), [setAnswered, quiz.id, answered])
+  const markedRef = useRef(false)
+  useEffect(() => {
+    if (exam?.mode !== 'submitted' || markedRef.current) return
+    markedRef.current = true
+    exam.report(quiz.id, examPts.points, examPts.max)
+    void check(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exam?.mode])
+
+  const check = async (silent = false) => {
     setChecked(true)
     setSaving(true)
-    if (score === max) {
+    if (silent) {
+      // The exam bar celebrates once for the whole paper.
+    } else if (score === max) {
       fireConfetti(100)
       sfx.correct()
     } else if (score >= max / 2) sfx.partial()
@@ -89,7 +109,7 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
           </h3>
           {quiz.instructions && <p className="mt-1.5 text-sm text-ink-soft/80">{quiz.instructions}</p>}
         </div>
-        {best && (
+        {best && !exam && (
           <span className="shrink-0 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line/10">
             Best {best.score}/{best.max}
           </span>
@@ -153,14 +173,14 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
             </motion.p>
           )}
         </>
-        {checked ? (
+        {exam ? null : checked ? (
           score < max && (
             <Button variant="secondary" onClick={retry} disabled={saving}>
               ↻ Try the wrong ones again
             </Button>
           )
         ) : (
-          <Button onClick={check} disabled={answered === 0} style={{ background: accent }}>
+          <Button onClick={() => void check()} disabled={answered === 0} style={{ background: accent }}>
             Check answers
           </Button>
         )}
