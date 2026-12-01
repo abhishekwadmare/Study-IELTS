@@ -1596,17 +1596,121 @@
     "id": "test-4",
     "number": 4,
     "title": "Practice Test 4",
-    "summary": "",
-    "skills": [],
-    "lessons": []
+    "summary": "A complete Academic test: Listening, Reading, Writing and Speaking, timed like the real exam.",
+    "skills": [
+     "Listening · 30 min",
+     "Reading · 60 min",
+     "Writing · 60 min",
+     "Speaking · 11–14 min"
+    ],
+    "lessons": [
+     {
+      "id": "t4-listening",
+      "title": "Listening",
+      "minutes": 30,
+      "exam": {
+       "paper": "listening",
+       "minutes": 30
+      },
+      "quizIds": [
+       "t4-l1",
+       "t4-l2",
+       "t4-l3",
+       "t4-l4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "t4-reading",
+      "title": "Academic Reading",
+      "minutes": 60,
+      "exam": {
+       "paper": "reading",
+       "minutes": 60,
+       "module": "academic"
+      },
+      "quizIds": [
+       "t4-r1",
+       "t4-r2",
+       "t4-r3"
+      ],
+      "passages": 3
+     },
+     {
+      "id": "t4-writing",
+      "title": "Academic Writing",
+      "minutes": 60,
+      "quizIds": [],
+      "passages": 0
+     },
+     {
+      "id": "t4-speaking",
+      "title": "Speaking",
+      "minutes": 15,
+      "quizIds": [],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "test-5",
     "number": 5,
     "title": "Practice Test 5",
-    "summary": "",
-    "skills": [],
-    "lessons": []
+    "summary": "A complete Academic test: Listening, Reading, Writing and Speaking, timed like the real exam.",
+    "skills": [
+     "Listening · 30 min",
+     "Reading · 60 min",
+     "Writing · 60 min",
+     "Speaking · 11–14 min"
+    ],
+    "lessons": [
+     {
+      "id": "t5-listening",
+      "title": "Listening",
+      "minutes": 30,
+      "exam": {
+       "paper": "listening",
+       "minutes": 30
+      },
+      "quizIds": [
+       "t5-l1",
+       "t5-l2",
+       "t5-l3",
+       "t5-l4"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "t5-reading",
+      "title": "Academic Reading",
+      "minutes": 60,
+      "exam": {
+       "paper": "reading",
+       "minutes": 60,
+       "module": "academic"
+      },
+      "quizIds": [
+       "t5-r1",
+       "t5-r2",
+       "t5-r3"
+      ],
+      "passages": 3
+     },
+     {
+      "id": "t5-writing",
+      "title": "Academic Writing",
+      "minutes": 60,
+      "quizIds": [],
+      "passages": 0
+     },
+     {
+      "id": "t5-speaking",
+      "title": "Speaking",
+      "minutes": 15,
+      "quizIds": [],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "test-6",
