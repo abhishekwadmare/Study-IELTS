@@ -117,6 +117,7 @@ export const unit8: Unit = {
   id: 'reading-8',
   number: 8,
   title: 'General Training Reading',
+  module: 'general',
   summary: 'The three General Training sections: everyday texts, multiple short texts, work-related texts and one long passage.',
   skills: ['The GT Reading paper', 'Scanning for detail', 'Multiple texts', 'Work-related texts', 'Matching'],
   lessons: [

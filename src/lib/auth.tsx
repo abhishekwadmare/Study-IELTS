@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase, supabaseConfigured } from './supabase'
+import type { Module } from '../content/types'
 
 export type Profile = {
   id: string
@@ -8,6 +9,7 @@ export type Profile = {
   display_name: string
   status: 'pending' | 'approved' | 'rejected'
   is_admin: boolean
+  /** 'both' only exists on very old accounts and is treated as Academic. */
   module_pref: 'academic' | 'general' | 'both'
   daily_goal_minutes: number
   created_at: string
@@ -85,3 +87,13 @@ export function useAuth() {
   if (!ctx) throw new Error('useAuth must be used inside AuthProvider')
   return ctx
 }
+
+/** The module this learner is preparing for. Academic unless they chose General Training. */
+export function useModule(): Module {
+  const { profile } = useAuth()
+  // Local development preview: /dev/...?module=general
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('module') === 'general') return 'general'
+  return profile?.module_pref === 'general' ? 'general' : 'academic'
+}
+
+export const MODULE_LABEL: Record<Module, string> = { academic: 'Academic', general: 'General Training' }

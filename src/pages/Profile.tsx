@@ -1,22 +1,23 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
-import { useAuth, type Profile } from '../lib/auth'
+import { useAuth, useModule } from '../lib/auth'
+import type { Module } from '../content/types'
 import { useProgress } from '../lib/progress'
 import { Button, Card, ProgressBar, cx } from '../components/ui'
 import { setPref, usePrefs } from '../lib/prefs'
 import { supabase } from '../lib/supabase'
 
 const GOALS = [10, 20, 30, 45, 60]
-const MODULES: { id: Profile['module_pref']; label: string; text: string }[] = [
+const MODULES: { id: Module; label: string; text: string }[] = [
   { id: 'academic', label: 'Academic', text: 'University / professional registration' },
   { id: 'general', label: 'General Training', text: 'Work / migration' },
-  { id: 'both', label: 'Not sure yet', text: 'Show me everything' },
 ]
 
 export default function ProfilePage() {
   const { profile, updateProfile, signOut } = useAuth()
   const { level, xp, streak, completed } = useProgress()
   const prefs = usePrefs()
+  const module = useModule()
   const [name, setName] = useState(profile?.display_name ?? '')
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -111,7 +112,8 @@ export default function ProfilePage() {
 
       <Card className="mt-5 p-6">
         <h2 className="font-extrabold">Which IELTS are you taking?</h2>
-        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+        <p className="text-sm text-ink-soft/80">Your courses show only the units for this test. Listening and Speaking are the same for both.</p>
+        <div className="mt-4 grid grid-cols-2 gap-2">
           {MODULES.map((m) => (
             <motion.button
               whileTap={{ scale: 0.97 }}
@@ -119,7 +121,7 @@ export default function ProfilePage() {
               onClick={() => save({ module_pref: m.id })}
               className={cx(
                 'cursor-pointer rounded-xl p-4 text-left ring-1 transition',
-                profile.module_pref === m.id ? 'bg-cam-50 ring-2 ring-cam-500' : 'bg-surface ring-line/10 hover:bg-cam-50',
+                module === m.id ? 'bg-cam-50 ring-2 ring-cam-500' : 'bg-surface ring-line/10 hover:bg-cam-50',
               )}
             >
               <p className="font-bold">{m.label}</p>

@@ -3,6 +3,9 @@
 
 export type Skill = 'listening' | 'reading' | 'writing' | 'speaking' | 'tests'
 
+/** Which IELTS module a learner is preparing for. */
+export type Module = 'academic' | 'general'
+
 export type Block =
   | { type: 'text'; md: string }
   | { type: 'heading'; text: string }
@@ -69,6 +72,8 @@ export type Unit = {
   summary: string
   /** Skills practised, shown as chips on the course page. */
   skills: string[]
+  /** Only for one module (e.g. General Training Reading). Unset = for everyone. */
+  module?: Module
   lessons: Lesson[]
 }
 
