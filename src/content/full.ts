@@ -3,6 +3,7 @@
 import type { Course, Module, Unit } from './types'
 import { listeningUnits } from './listening'
 import { readingUnits } from './reading'
+import { writingUnits } from './writing'
 
 type StubTitle = string | [string, Module]
 const stub = (prefix: string, titles: StubTitle[]): Unit[] =>
@@ -65,8 +66,8 @@ export const FULL_COURSES: Course[] = [
     tagline: 'Plan it, write it, check it',
     description: 'Task 1 charts, diagrams, maps and letters, and Task 2 essays, with model answers and band checklists.',
     emoji: '✍️',
-    available: false,
-    units: stub('writing', [
+    available: true,
+    units: withStubs('writing', writingUnits, [
       ['Task 1: Describing a chart, table or graph', 'academic'],
       ['Task 1: Comparing and contrasting', 'academic'],
       ['Task 1: Describing diagrams', 'academic'],
@@ -76,7 +77,13 @@ export const FULL_COURSES: Course[] = [
       'Task 2: Expressing your ideas clearly',
       'Task 2: Checking and correcting',
     ]),
-    outcomes: [],
+    outcomes: [
+      'Read any chart, graph, table or diagram quickly and accurately',
+      'Write an overview that scores well for Task Achievement',
+      'Organise and link your ideas clearly',
+      'Avoid repetition and use a wider range of vocabulary and grammar',
+      'Plan, write and check a Task 2 essay in 40 minutes',
+    ],
   },
   {
     id: 'speaking',

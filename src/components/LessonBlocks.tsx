@@ -5,6 +5,8 @@ import { AudioPlayer, VideoPlayer } from './AudioPlayer'
 import { Quiz } from './Quiz'
 import { FIGURES } from '../content/figures'
 import { PassageCard } from './PassageCard'
+import { ChartView } from './ChartView'
+import { WritingTask } from './WritingTask'
 import { Button, Inline, Md, cx } from './ui'
 import { useProgress } from '../lib/progress'
 import { useNote } from '../lib/notes'
@@ -139,6 +141,10 @@ function BlockView({ block: b, accent, noteId, guard }: { block: Block; accent: 
       return <Transcript track={b.track} md={b.md} guard={guard} />
     case 'reflect':
       return <Reflect prompt={b.prompt} model={b.model} accent={accent} noteId={noteId} />
+    case 'chart':
+      return <ChartView chart={b.chart} />
+    case 'write':
+      return <WritingTask task={b.task} accent={accent} />
     case 'passage':
       return <PassageCard passage={b.passage} />
     case 'figure': {

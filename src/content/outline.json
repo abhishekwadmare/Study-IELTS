@@ -805,17 +805,70 @@
   "tagline": "Plan it, write it, check it",
   "description": "Task 1 charts, diagrams, maps and letters, and Task 2 essays, with model answers and band checklists.",
   "emoji": "✍️",
-  "available": false,
-  "outcomes": [],
+  "available": true,
+  "outcomes": [
+   "Read any chart, graph, table or diagram quickly and accurately",
+   "Write an overview that scores well for Task Achievement",
+   "Organise and link your ideas clearly",
+   "Avoid repetition and use a wider range of vocabulary and grammar",
+   "Plan, write and check a Task 2 essay in 40 minutes"
+  ],
   "units": [
    {
     "id": "writing-1",
     "number": 1,
     "title": "Task 1: Describing a chart, table or graph",
-    "summary": "",
-    "skills": [],
+    "summary": "Read charts quickly and accurately, describe predictions, and write an overview that scores well for Task Achievement.",
+    "skills": [
+     "Understanding visuals",
+     "Bar and pie charts",
+     "Describing predictions",
+     "Task Achievement"
+    ],
     "module": "academic",
-    "lessons": []
+    "lessons": [
+     {
+      "id": "w1-0",
+      "title": "How the Writing test works",
+      "minutes": 8,
+      "quizIds": [
+       "w1-0.check"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w1-1",
+      "title": "Understanding graphs, tables and charts",
+      "minutes": 16,
+      "quizIds": [
+       "w1-1.1",
+       "w1-1.3",
+       "w1-1.4",
+       "w1-1.5"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w1-2",
+      "title": "More complex charts",
+      "minutes": 14,
+      "quizIds": [
+       "w1-2.1",
+       "w1-2.3"
+      ],
+      "passages": 0
+     },
+     {
+      "id": "w1-3",
+      "title": "Improving your Task Achievement score",
+      "minutes": 30,
+      "quizIds": [
+       "w1-3.2",
+       "w1-3.3"
+      ],
+      "passages": 0
+     }
+    ]
    },
    {
     "id": "writing-2",

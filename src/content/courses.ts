@@ -53,6 +53,7 @@ export function courseLessonIds(course: CourseMeta, module?: Module) {
 const loaders: Record<string, () => Promise<{ units: { lessons: { id: string; blocks: Block[] }[] }[] }>> = {
   listening: () => importWithReload(() => import('./listening')).then((m) => ({ units: m.listeningUnits })),
   reading: () => importWithReload(() => import('./reading')).then((m) => ({ units: m.readingUnits })),
+  writing: () => importWithReload(() => import('./writing')).then((m) => ({ units: m.writingUnits })),
 }
 
 /** Loads the blocks of one lesson (downloads that course's content the first time). */
