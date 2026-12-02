@@ -95,7 +95,7 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
     setChecked(false)
   }
 
-  const hasMatch = quiz.questions.some((q) => q.kind === 'match')
+  const usesLetters = quiz.questions.some((q) => q.kind === 'match' || q.kind === 'multi')
 
   return (
     <section id={`quiz-${quiz.id}`} className="my-6 scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-sm ring-1 ring-line/8">
@@ -107,7 +107,7 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
             </span>
             {quiz.title}
           </h3>
-          {quiz.instructions && <p className="mt-1.5 text-sm text-ink-soft/80">{quiz.instructions}</p>}
+          {quiz.instructions && <p className="mt-1.5 text-sm text-ink-soft/80"><Inline text={quiz.instructions} /></p>}
         </div>
         {best && !exam && (
           <span className="shrink-0 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-ink-soft ring-1 ring-line/10">
@@ -116,7 +116,7 @@ export function Quiz({ quiz, accent = '#1e6fd9', onChecked }: { quiz: QuizT; acc
         )}
       </header>
 
-      {hasMatch && quiz.optionBox && (
+      {usesLetters && quiz.optionBox && (
         <div className="mx-5 mt-4 rounded-xl bg-cam-50 p-4 text-sm ring-1 ring-cam-100">
           {quiz.optionBox.title && <p className="mb-2 font-semibold">{quiz.optionBox.title}</p>}
           <ul className="grid gap-1 sm:grid-cols-2">
