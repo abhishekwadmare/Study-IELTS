@@ -60,7 +60,7 @@ export function T4Park() {
         {/* bicycle track */}
         <path d="M5 62 C120 98, 300 100, 415 76" fill="none" stroke="#334155" strokeWidth="1.2" />
         <path d="M5 70 C120 106, 300 108, 415 84" fill="none" stroke="#334155" strokeWidth="1.2" />
-        <text x="230" y="102" textAnchor="middle" fontSize="8" fill="#334155">
+        <text x="230" y="95.5" textAnchor="middle" fontSize="6.5" fill="#334155">
           bicycle track
         </text>
         {/* footpaths */}
@@ -93,7 +93,7 @@ export function T4Park() {
         {fence(301, 262, 9, true)}
         {/* letters */}
         {box('A', 42, 110)}
-        {box('B', 98, 98)}
+        {box('B', 98, 102)}
         {box('C', 280, 106)}
         {box('D', 280, 145)}
         {box('E', 140, 175)}
@@ -155,29 +155,29 @@ export function T5Town() {
         {/* Pine Street and loop */}
         <path d="M70 250 L70 150 C70 115, 90 104, 120 104 L330 104 C370 104, 400 92, 430 60" {...road} />
         <path d="M84 250 L84 175 C84 168, 90 164, 100 164 L170 164 C180 164, 186 158, 186 150 L186 120 L84 120 C70 120, 70 140, 70 150" {...road} />
-        <text x="256" y="117" textAnchor="middle" fontSize="8" fill="#334155">
+        <text x="255" y="102.5" textAnchor="middle" fontSize="7" fill="#334155">
           PINE STREET
         </text>
         {/* Willow Lane around the pond */}
         <path d="M205 104 C205 150, 225 180, 255 182 C285 180, 305 150, 305 104" {...road} />
         <path d="M218 104 C218 140, 232 166, 255 168 C278 166, 292 140, 292 104" {...road} />
-        <circle cx="255" cy="134" r="24" fill="#cbd5e1" stroke="#64748b" />
-        <text x="255" y="137" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f172a">
+        <circle cx="255" cy="137" r="22" fill="#cbd5e1" stroke="#64748b" />
+        <text x="255" y="140" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f172a">
           POND
         </text>
-        <text x="255" y="192" textAnchor="middle" fontSize="8" fill="#334155">
+        <text x="305" y="180" fontSize="8" fill="#334155">
           WILLOW LANE
         </text>
         <path d="M250 182 L250 200 M260 182 L260 200" {...road} />
         {label(['Tourist', 'information', 'centre'], 222, 200, 66)}
-        {label(['Town', 'hall'], 150, 120, 34)}
+        {label(['Town hall'], 138, 122, 46)}
         {label(['Ski', 'passes'], 20, 180, 40)}
         {label(['Old', 'railway', 'station'], 360, 40, 46)}
         {box('A', 140, 72, -20)}
         {box('B', 240, 68)}
         {box('C', 320, 68)}
         {box('D', 36, 140)}
-        {box('E', 160, 152)}
+        {box('E', 150, 141)}
         {box('F', 318, 116, 45)}
         {box('G', 370, 118)}
         {box('H', 100, 180)}
